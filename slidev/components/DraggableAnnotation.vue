@@ -11,6 +11,7 @@ const props = defineProps({
 
 const uid = Math.random().toString(36).slice(2, 8)
 const root = ref(null)
+const labelEl = ref(null)
 const dragging = ref(false)
 const hovering = ref(false)
 let hideTimer = null
@@ -28,7 +29,7 @@ function makeDrag(pos) {
   }
   const onUp = () => {
     dragging.value = false
-    console.log(`labelX="${lPos.x}" labelY="${lPos.y}" tipX="${tPos.x}" tipY="${tPos.y}"`)
+    console.log(`${labelEl.value?.textContent.trim()} -> labelX="${lPos.x}" labelY="${lPos.y}" tipX="${tPos.x}" tipY="${tPos.y}"`)
     window.removeEventListener('mousemove', onMove)
     window.removeEventListener('mouseup', onUp)
   }
@@ -68,6 +69,7 @@ const path = computed(() => `M${lPos.x},${lPos.y} L${tPos.x},${tPos.y}`)
 
     <!-- Label (drag to reposition) -->
     <div
+      ref="labelEl"
       class="absolute w-fit bg-black/75 text-white text-xs p-0 rounded whitespace-nowrap cursor-move select-none"
       :style="{ left: lPos.x + '%', top: lPos.y + '%', transform: 'translate(-50%, -50%)', zIndex: 99, pointerEvents: 'all' }"
       @mouseenter="onEnter" @mouseleave="onLeave"
