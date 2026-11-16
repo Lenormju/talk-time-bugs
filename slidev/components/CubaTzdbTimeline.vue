@@ -49,7 +49,7 @@ const echeance = x(8 + 5 / 24)
       <circle :cx="echeance" cy="150" r="12" fill="#fb923c" />
       <line :x1="echeance" y1="160" :x2="echeance" y2="205" stroke="#fb923c" stroke-width="2" />
       <text :x="echeance + 40" y="230" text-anchor="end" class="date warn">dim. 1er/11, 05:00 UTC</text>
-      <text :x="echeance + 40" y="253" text-anchor="end" class="what warn">retour en arrière prévu</text>
+      <text :x="echeance + 40" y="253" text-anchor="end" class="what warn">retour en arrière prévu (annulé)</text>
       <text :x="(release + echeance) / 2" y="142" text-anchor="middle" class="gap warn">moins de 4 jours pour déployer</text>
     </g>
   </svg>
