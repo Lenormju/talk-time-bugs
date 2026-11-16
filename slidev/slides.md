@@ -24,11 +24,9 @@ class: text-center thanks-hosts
 <div class="hosts">
   <div class="host">
     <img src="./images/alpescraft/alpescraft.png" style="height:220px" />
-    <p>AlpesCraft Meetup</p>
   </div>
   <div class="host">
     <img src="./images/bdxio/zenika.png" style="height:80px" />
-    <p>Zenika Grenoble</p>
   </div>
 </div>
 
@@ -36,7 +34,6 @@ class: text-center thanks-hosts
 .hosts { display: flex; justify-content: center; align-items: center; gap: 6rem; margin-top: 2.5rem; }
 .host { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
 .host img { width: auto; object-fit: contain; }
-.host p { font-size: 1.1rem; opacity: 0.7; margin: 0; }
 </style>
 
 ---
