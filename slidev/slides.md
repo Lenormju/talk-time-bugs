@@ -16,63 +16,27 @@ duration: 45min
 
 ---
 layout: default
-class: text-center sponsors-bdxio
+class: text-center thanks-hosts
 ---
 
-# Nos sponsors BDX I/O 2026
-<p class="opacity-70 -mt-2">Merci à eux !</p>
+# Merci à nos hôtes !
 
-<div class="tiers">
-  <div class="tier">
-    <div class="label">Balthazar</div>
-    <div class="logos">
-    <img src="./images/bdxio/betclic.png" style="height:56px" />
-    </div>
+<div class="hosts">
+  <div class="host">
+    <img src="./images/alpescraft/alpescraft.png" style="height:220px" />
+    <p>AlpesCraft Meetup</p>
   </div>
-  <div class="tier">
-    <div class="label">Impériale</div>
-    <div class="logos">
-    <img src="./images/bdxio/4sh.svg" style="height:34px" />
-    <img src="./images/bdxio/catamania.svg" style="height:34px" />
-    <img src="./images/bdxio/deezer.svg" style="height:44px" />
-    <img src="./images/bdxio/ippon.png" style="height:66px" />
-    <img src="./images/bdxio/neosoft.png" style="height:34px" />
-    <img src="./images/bdxio/onepoint.png" style="height:34px" />
-    <img src="./images/bdxio/peaksys.png" style="height:78px" />
-    <img src="./images/bdxio/sfeir.png" style="height:34px" />
-    <img src="./images/bdxio/sqli.png" style="height:60px" />
-    </div>
-  </div>
-  <div class="tier">
-    <div class="label">Magnum</div>
-    <div class="logos">
-    <img src="./images/bdxio/lectra.jpg" style="height:38px" />
-    <img src="./images/bdxio/niji.svg" style="height:38px" />
-    <img src="./images/bdxio/zenika.png" style="height:38px" />
-    </div>
-  </div>
-  <div class="tier">
-    <div class="label">Startup</div>
-    <div class="logos">
-    <img src="./images/bdxio/gemster.webp" style="height:34px" />
-    <img src="./images/bdxio/graybx.svg" style="height:30px" />
-    <img src="./images/bdxio/openstatus.svg" style="height:34px" />
-    <img src="./images/bdxio/opti-vert.png" style="height:38px" />
-    <img src="./images/bdxio/queryvision.png" style="height:26px" />
-    <img src="./images/bdxio/simeon.png" style="height:44px" />
-    <img src="./images/bdxio/tokenclimate.webp" style="height:26px" />
-    <img src="./images/bdxio/zend.png" style="height:28px" />
-    </div>
+  <div class="host">
+    <img src="./images/bdxio/zenika.png" style="height:80px" />
+    <p>Zenika Grenoble</p>
   </div>
 </div>
 
 <style>
-.sponsors-bdxio h1 { margin-bottom: 0.2rem; }
-.tiers { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
-.tier { display: flex; align-items: center; gap: 14px; }
-.tier .label { width: 90px; text-align: left; font-size: 0.7rem; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.05em; }
-.tier .logos { flex: 1; max-width: 880px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 18px; }
-.tier img { width: auto; max-width: 130px; object-fit: contain; }
+.hosts { display: flex; justify-content: center; align-items: center; gap: 6rem; margin-top: 2.5rem; }
+.host { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.host img { width: auto; object-fit: contain; }
+.host p { font-size: 1.1rem; opacity: 0.7; margin: 0; }
 </style>
 
 ---
