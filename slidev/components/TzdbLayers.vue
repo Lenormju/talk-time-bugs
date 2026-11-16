@@ -1,67 +1,75 @@
 <script setup lang="ts">
 // Graphe de dépendances de tzdata : en haut la source (IANA), puis des « grappes » qui en dépendent,
 // puis d'autres grappes qui dépendent des précédentes.
-// Instantané du 30/10/2026 : versions relevées par exécution (hôte Ubuntu 24.04, conteneurs podman tirés
-// le jour même, paquets installés dans des dossiers jetables), index Debian et Repology pour les distros.
-// La dernière release IANA est 2026f (28/10/2026 06:16 UTC). Un clic par grappe (avec le trait qui la relie à sa source), dans
+// Les VERSIONS ne sont pas ici : elles sont dans ../data/tzdb-versions.json (relevé par tools/tzdb/probe.py,
+// procédure complète dans tools/tzdb/README.md et dans le skill update-tzdb-slide).
+// Ici : uniquement la mise en page, les libellés et la logique de couleur. Un clic par grappe (avec le trait qui la relie à sa source), dans
 // l'ordre : distributions, ce qui lit le système, images ; autres systèmes ; copies embarquées, via Intl ;
 // bibliothèques, via PyPI ; clic 9 = comparaison des versions à 2026f et question finale.
-const LATEST = '2026f'
+import data from '../data/tzdb-versions.json'
+
+const LATEST = data.meta.latest
+const LATE_SINCE = data.meta.late_since // la release précédente : « en retard mais acceptable » à partir d'ici
+const v = (key: string): string => (data.versions as Record<string, string>)[key]
 // Mini pastilles de langage des bibliothèques
 const LANGS: Record<string, string> = { py: 'py', js: 'js', java: 'jv', net: '.n', go: 'go', rs: 'rs', rb: 'rb', php: 'ph', ex: 'ex' }
 const ROW = 19 // hauteur d'une ligne d'une grappe (px)
 const HEAD = 30 // titre + marges
 
-type Item = { name: string; note?: string; lang?: string; version?: string }
+type Item = { key?: string; name: string; note?: string; lang?: string; version?: string }
 type Cluster = { id: string; click: number; x: number; y: number; w: number; title: string; items: Item[] }
 
 const clusters: Cluster[] = [
   {
     id: 'distros', click: 1, x: 0, y: 95, w: 175, title: 'Distributions',
     items: [
-      { name: 'Debian 12', note: 'security', version: '2026f' },
-      { name: 'Ubuntu 24.04', version: '2026e' },
-      { name: 'Alpine 3.22', version: '2026e' },
+      { name: 'Debian 12', note: 'security', version: v('debian12') },
+      { name: 'Ubuntu 22.04', version: v('ubuntu2204') },
+      { name: 'Ubuntu 24.04', version: v('ubuntu2404') },
+      { name: 'Ubuntu 26.04', version: v('ubuntu2604') },
+      { name: 'Fedora', version: v('fedora') },
+      { name: 'Alpine 3.22', version: v('alpine322') },
+      { name: 'Arch', note: 'rolling', version: v('arch') },
     ],
   },
   {
     id: 'autres', click: 4, x: 180, y: 95, w: 205, title: 'Autres systèmes',
     items: [
-      { name: 'Windows 11', note: 'KB5127648', version: '≈2026e' },
-      { name: 'Android', note: 'module', version: 'n/d' },
+      { name: 'Windows 11', note: 'KB5127648', version: v('windows11') },
+      { name: 'Android', note: 'module', version: v('android') },
     ],
   },
   {
     id: 'node', click: 5, x: 390, y: 95, w: 145, title: 'Node (ICU)',
     items: [
-      { name: 'Node 20', version: '2025c' },
-      { name: 'Node 22.21', version: '2025b' },
-      { name: 'Node 22.23', version: '2026e' },
+      { name: 'Node 20', version: v('node20') },
+      { name: 'Node 22.21', version: v('node22_21') },
+      { name: 'Node 22.23', version: v('node22_23') },
     ],
   },
   {
     id: 'copies', click: 7, x: 540, y: 95, w: 203, title: 'Autres copies embarquées',
     items: [
-      { name: 'JVM 17', note: 'tzdb.dat', version: '2026b' },
-      { name: 'Go 1.27', version: '2026c' },
-      { name: 'PostgreSQL 18', note: 'par défaut', version: '2026c' },
-      { name: 'PHP 8.4', version: '2026e' },
-      { name: 'PHP 8.3', version: '2026a' },
+      { name: 'JVM 17', note: 'tzdb.dat', version: v('jvm17') },
+      { name: 'Go 1.27', version: v('go127') },
+      { name: 'PostgreSQL 18', note: 'par défaut', version: v('postgres18') },
+      { name: 'PHP 8.4', version: v('php84') },
+      { name: 'PHP 8.3', version: v('php83') },
     ],
   },
   {
     id: 'libs', click: 8, x: 748, y: 95, w: 192, title: 'Bibliothèques',
     items: [
-      { name: 'tzdata', lang: 'py', version: '2026f' },
-      { name: 'pytz', lang: 'py', version: '2026f' },
-      { name: 'moment-timezone', lang: 'js', version: '2026f' },
-      { name: 'Joda-Time', lang: 'java', version: '2026f' },
-      { name: 'ICU4J 79', lang: 'java', version: '2026e' },
-      { name: 'NodaTime', lang: 'net', version: '2026f' },
-      { name: 'chrono-tz', lang: 'rs', version: '2025b' },
-      { name: 'jiff-tzdb', lang: 'rs', version: '2026e' },
-      { name: 'tzinfo-data', lang: 'rb', version: '2026f' },
-      { name: 'tzdata', lang: 'ex', note: 'MAJ auto', version: '2026f' },
+      { name: 'tzdata', lang: 'py', version: v('lib_py_tzdata') },
+      { name: 'pytz', lang: 'py', version: v('lib_py_pytz') },
+      { name: 'moment-timezone', lang: 'js', version: v('lib_js_moment') },
+      { name: 'Joda-Time', lang: 'java', version: v('lib_java_joda') },
+      { name: 'ICU4J 79', lang: 'java', version: v('lib_java_icu4j') },
+      { name: 'NodaTime', lang: 'net', version: v('lib_net_nodatime') },
+      { name: 'chrono-tz', lang: 'rs', version: v('lib_rs_chrono_tz') },
+      { name: 'jiff-tzdb', lang: 'rs', version: v('lib_rs_jiff_tzdb') },
+      { name: 'tzinfo-data', lang: 'rb', version: v('lib_rb_tzinfo_data') },
+      { name: 'tzdata', lang: 'ex', note: 'MAJ auto', version: v('lib_ex_tzdata') },
     ],
   },
   {
@@ -80,13 +88,14 @@ const clusters: Cluster[] = [
   {
     id: 'images', click: 3, x: 225, y: 275, w: 190, title: 'Images de conteneurs',
     items: [
-      { name: 'python:3.14', version: '2026e' },
-      { name: 'node:22', version: '2026e' },
-      { name: 'golang:1.27', version: '2026e' },
-      { name: 'postgres:17', version: '2026e' },
-      { name: 'mysql:9', version: '2026e' },
-      { name: 'ubuntu:24.04', version: '∅' },
-      { name: 'alpine:3.22', version: '∅' },
+      { name: 'python:3.14', version: v('img_python314') },
+      { name: 'node:22', version: v('img_node22') },
+      { name: 'golang:1.27', version: v('img_golang127') },
+      { name: 'postgres:17', version: v('img_postgres17') },
+      { name: 'mysql:9', version: v('img_mysql9') },
+      { name: 'mariadb:11', version: v('img_mariadb11') },
+      { name: 'ubuntu:24.04', version: v('img_ubuntu2404') },
+      { name: 'alpine:3.22', version: v('img_alpine322') },
     ],
   },
   {
@@ -131,14 +140,14 @@ function level(version?: string): string {
   if (version.startsWith('≈')) version = version.slice(1)
   if (version === LATEST) return 'ok'
   if (version === '∅') return 'none'
-  return version < '2026e' ? 'old' : 'late'
+  return version < LATE_SINCE ? 'old' : 'late'
 }
 </script>
 
 <template>
   <div class="tzdb-wrap">
   <div class="tzdb-graph">
-    <svg class="edges" viewBox="0 0 940 480">
+    <svg class="edges" viewBox="0 0 940 500">
       <path
         v-for="(e, i) in edges"
         :key="i"
@@ -177,13 +186,13 @@ function level(version?: string): string {
 <style scoped>
 .tzdb-wrap {
   width: 846px;
-  height: 432px;
+  height: 450px;
   margin: 0 auto;
 }
 .tzdb-graph {
   position: relative;
   width: 940px;
-  height: 480px;
+  height: 500px;
   transform: scale(0.9);
   transform-origin: top left;
 }
@@ -273,7 +282,7 @@ function level(version?: string): string {
   position: absolute;
   left: 0;
   right: 0;
-  top: 450px;
+  top: 468px;
   text-align: center;
   font-size: 1.25rem;
   font-weight: bold;
