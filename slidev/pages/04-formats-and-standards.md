@@ -50,9 +50,9 @@
 
 <v-clicks class="tight-list">
 
-* Dimanche 1er ? (premier jour)
-* Vendredi 27 ? (même jour dans 4 semaines ≈ 1 mois)
-* Lundi 30 ? (même ordinal, ou presque)
+* Mardi 1er ? (premier jour)
+* Mardi 15 ? (même jour dans 4 semaines ≈ 1 mois)
+* Jeudi 17 ? (même ordinal, ou presque)
 
 </v-clicks>
 
