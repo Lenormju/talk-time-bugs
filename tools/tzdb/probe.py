@@ -73,6 +73,15 @@ def crate_file(crate: str, path_in_crate: str) -> str:
         return t.extractfile(f"{crate}-{v}/{path_in_crate}").read().decode(errors="replace")
 
 
+ELIXIR = (
+    "mix local.hex --force >/dev/null 2>&1; mix local.rebar --force >/dev/null 2>&1; "
+    "cat > /tmp/t.exs <<'EOS'\n"
+    "Mix.install([{:tzdata, \">= 0.0.0\"}])\n"
+    "start = Tzdata.tzdata_version()\n"
+    "v = Enum.reduce_while(1..24, start, fn _, _ -> Process.sleep(2500); n = Tzdata.tzdata_version(); if n != start, do: {:halt, n}, else: {:cont, n} end)\n"
+    "IO.puts(v)\nEOS\n"
+    "elixir /tmp/t.exs 2>&1 | tail -1"
+)
 NPM = "cd /tmp && npm i --silent --no-audit --no-fund {pkg} >/dev/null 2>&1; {js}"
 
 # clé -> sonde (fonction sans argument). Les clés absentes de PROBES sont MANUELLES (voir MANUAL).
@@ -102,6 +111,8 @@ PROBES = {
     "lib_js_moment": lambda: find_version(podman("docker.io/library/node:22", NPM.format(pkg="moment-timezone", js="node -p \"require('moment-timezone').tz.dataVersion\""))),
     "lib_rs_chrono_tz": lambda: re.search(r"Release (20\d\d[a-z])", crate_file("chrono-tz", "tz/NEWS")).group(1),
     "lib_rs_jiff_tzdb": lambda: find_version(crate_file("jiff-tzdb", "tzname.rs")[:300]),
+    # Elixir : le paquet embarque une vieille version et se met à jour seul au démarrage ; on attend jusqu'à 60 s
+    "lib_ex_tzdata": lambda: find_version(podman("docker.io/library/elixir:latest", ELIXIR)),
     "lib_rb_tzinfo_data": lambda: find_version(podman("docker.io/library/ruby:latest", "gem install -q tzinfo-data >/dev/null 2>&1; ruby -e 'require \"tzinfo/data\"; puts TZInfo::Data::Version::TZDATA'")),
     # Images de conteneurs (tzdata livré avec l'image, pas installé par nous)
     "img_python314": lambda: zi("docker.io/library/python:3.14"),
@@ -122,7 +133,6 @@ MANUAL = {
     "lib_java_joda": "notes de version de Joda-Time (« Updated to tzdata 20XXx ») ; si la dernière version publiée n'a pas changé, la valeur reste valable",
     "lib_java_icu4j": "`TimeZone.getTZDataVersion()` avec la dernière icu4j (Maven Central), ou notes de version ICU",
     "lib_net_nodatime": "`TzdbDateTimeZoneSource.Default.VersionId` (dotnet), ou notes de version NodaTime ; si la dernière version publiée n'a pas changé, la valeur reste valable",
-    "lib_ex_tzdata": "le paquet hex `tzdata` embarque une vieille version (priv/release_ets/*.ets, 2026d dans la 1.2.2) mais se met à jour tout seul à l'exécution : la valeur affichée est celle obtenue après mise à jour, à tester (voir notes)",
 }
 
 
