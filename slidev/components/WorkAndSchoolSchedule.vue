@@ -48,18 +48,20 @@
 </template>
 
 <script setup>
+import { sunPeriods } from '../composables/sunData'
+
 defineProps({
   animated: { type: Boolean, default: false },
   // Nombre de périodes dont on affiche les repères (0 à 3)
   shown: { type: Number, default: 0 },
 })
 
-// Heures décimales, toutes en heure d'été (UTC+2) : la frise part de l'heure
-// d'été avant le retour à l'heure d'hiver (voir note de pages/02-dst.md)
+// Heures décimales, toutes en heure d'été (UTC+2), depuis composables/sunData.ts :
+// la frise part de l'heure d'été avant le retour à l'heure d'hiver
 const sunMarks = [
-  { y: 2,  color: '#93c5fd', rise: 9.686, set: 17.936 },  // solstice d'hiver (UTC+1 plus 1 h)
-  { y: 9,  color: '#86efac', rise: 8.573, set: 18.568 },  // 30 octobre (UTC+1 plus 1 h)
-  { y: 16, color: '#fde047', rise: 5.782, set: 21.965 },  // solstice d'été
+  { y: 2,  color: '#93c5fd', ...sunPeriods.winter },
+  { y: 9,  color: '#86efac', ...sunPeriods.today },
+  { y: 16, color: '#fde047', ...sunPeriods.summer },
 ]
 
 const labeled = [0, 7, 9, 12, 16, 19, 22, 24]

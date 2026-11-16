@@ -1,19 +1,32 @@
 <script setup>
 import { ref, reactive } from 'vue'
+import { sunPeriods, sunBarWidth, sunBarClockX } from '../composables/sunData'
 
 const props = defineProps({
-  x:      { type: Number, default: 30 },
+  // period : 'winter' | 'today' | 'summer' remplit width, color, border et label depuis composables/sunData.ts
+  //          (et x si mode="clock"). Les props explicites restent prioritaires.
+  period: { type: String, default: '' },
+  // mode : 'clock' = barre calée sur l'axe des heures (x = heure du lever) ; 'duration' = x libre, seule la largeur compte
+  mode:   { type: String, default: 'duration' },
+  x:      { type: Number, default: undefined },
   y:      { type: Number, default: 30 },
-  width:  { type: Number, default: 20 },
+  width:  { type: Number, default: undefined },
   height: { type: Number, default: 15 },
-  color:  { type: String, default: 'rgba(255, 220, 0, 0.35)' },
-  border: { type: String, default: 'rgba(255, 200, 0, 0.8)' },
-  label:  { type: String, default: '' },
+  color:  { type: String, default: undefined },
+  border: { type: String, default: undefined },
+  label:  { type: String, default: undefined },
 })
+
+const sun = props.period ? sunPeriods[props.period] : undefined
+const x      = props.x      ?? (sun && props.mode === 'clock' ? sunBarClockX(props.period) : 30)
+const width  = props.width  ?? (sun ? sunBarWidth(props.period) : 20)
+const color  = props.color  ?? sun?.color  ?? 'rgba(255, 220, 0, 0.35)'
+const border = props.border ?? sun?.border ?? 'rgba(255, 200, 0, 0.8)'
+const label  = props.label  ?? sun?.label  ?? ''
 
 const root = ref(null)
 const dragging = ref(false)
-const pos = reactive({ x: props.x, y: props.y })
+const pos = reactive({ x, y: props.y })
 
 const onMousedown = (e) => {
   dragging.value = true
@@ -22,7 +35,7 @@ const onMousedown = (e) => {
 
   const onMove = (e) => {
     const r = root.value.getBoundingClientRect()
-    pos.x = +Math.max(0, Math.min(100 - props.width,  orig.x + (e.clientX - start.x) / r.width  * 100)).toFixed(1)
+    pos.x = +Math.max(0, Math.min(100 - width,  orig.x + (e.clientX - start.x) / r.width  * 100)).toFixed(1)
     pos.y = +Math.max(0, Math.min(100 - props.height, orig.y + (e.clientY - start.y) / r.height * 100)).toFixed(1)
   }
   const onUp = () => {
