@@ -92,16 +92,16 @@ Tooling
 <div class="grid grid-cols-2 gap-8">
 <div class="text-center">
 
-[feedback sur Roti.express](https://app.sli.do/event/vzx7CYcriyPCtX7G7S5Yie/live/polls)
+[feedback sur Roti.express](https://app.roti.express/r/nareor)
 
-<img src="../images/qr-code-feedback-bdxio.png" style="margin-bottom: 2rem;" />
+<img src="../images/qr-code-feedback-alpescraft.png" style="margin-bottom: 2rem;" />
 
 </div>
 <div class="text-center">
 
 [code des slides sur GitHub](https://github.com/Lenormju/talk-time-bugs)
 
-<img src="../images/qr-code-github.png" style="margin-bottom: 2rem;" />
+<img src="../images/qr-code-github-alpescraft.png" style="margin-bottom: 2rem;" />
 
 </div>
 </div>
