@@ -178,6 +178,12 @@ function level(version?: string): string {
       </div>
     </div>
 
+    <!-- Sticker : jiff 1.0.0 (sortie le 17/11/2026), à côté de la ligne jiff-tzdb (même clic que « Bibliothèques ») -->
+    <div v-click="8" class="jiff-sticker">
+      <img src="/images/ferris-rust-crab.svg" alt="Ferris, le crabe de Rust" />
+      <span class="badge">jiff 1.0.0</span>
+    </div>
+
     <div v-click="10" class="question">Quel est le tzdata de ce que je déploie ?</div>
   </div>
   </div>
@@ -277,6 +283,35 @@ function level(version?: string): string {
 .tzdb-graph:has(.question:not(.slidev-vclick-hidden)) .version.old,
 .tzdb-graph:has(.question:not(.slidev-vclick-hidden)) .version.none {
   background: #fecaca;
+}
+.jiff-sticker {
+  position: absolute;
+  left: 640px;
+  top: 232px;
+  width: 112px;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+.jiff-sticker img {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+.jiff-sticker .badge {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%);
+  padding: 0.05rem 0.5rem;
+  border: 2px solid white;
+  border-radius: 999px;
+  background: #b7410e;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 .question {
   position: absolute;
