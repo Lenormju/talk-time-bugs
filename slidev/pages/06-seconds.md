@@ -102,6 +102,19 @@ Sources :
 -->
 
 ---
+
+# Problèmes du temps
+
+<ul>
+  <li>Non-unicité : DST, timezones, <s>leap seconds</s></li>
+  <li>Non-monotonicité : DST, timezones, <s>leap seconds</s></li>
+  <li>Non-continuité : DST, timezones, <s>leap seconds</s></li>
+  <li>Non-homogénéité : DST, leap years, timezones, <s>leap seconds</s></li>
+  <li>Non-constance : DST, leap years, timezones, <s>leap seconds</s></li>
+  <li>Non-standardized : dates and time formats, <s>leap seconds</s></li>
+</ul>
+
+---
 clicks: 10
 class: no-center
 ---
