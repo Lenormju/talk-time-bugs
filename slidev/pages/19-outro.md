@@ -87,7 +87,7 @@ Tooling
 * [Open Dataset des Années bissextiles sur gouv.fr](https://www.data.gouv.fr/datasets/annees-bissextiles) : la version officielle en France de si une année est bissextile ou pas
 
 <style>
-.slidev-layout { font-size: 0.9em; }
+.slidev-layout { font-size: 0.75em; }
 .slidev-layout h1 { font-size: 1.6em; }
 .slidev-layout ul { margin-top: 0.1em; margin-bottom: 0.1em; }
 .slidev-layout li { margin-top: 0; margin-bottom: 0; line-height: 1.6; }
