@@ -45,7 +45,7 @@ Culture
 
 * [Erik Naggum - The Long, Painful History of Time](https://naggum.no/lugm-time.html) : très complet, surtout pour la vision historique
 * [Revues du monde - Le futur n'a pas toujours existé](https://www.youtube.com/watch?v=EakwdPrTy5Y) : vidéo qui démonte notre rapport au temps, très lié à notre époque/culture
-* [Scilabus - Le jetlag social, ce décalage que vous vivez chaque week-end](https://www.youtube.com/watch?v=fqk7agy4Tr8)
+* [Scilabus - Le jetlag social, ce décalage que vous vivez chaque week-end](https://www.youtube.com/watch?v=fqk7agy4Tr8) : les impacts sur l'humain du déclage entre heure solaire et heure civile
 
 Timezones
 
@@ -68,6 +68,7 @@ Timezones
 
 Astronomie et astrophysique
 
+* [Hannah Fry and Michael "Vsauce" Stevens - Earth’s Tilt Makes Time Slippery](https://www.youtube.com/watch?v=uNQewqqghWs) : une discussion sur les calendriers solaires, et pourquoi c'est compliqué le temps solaire
 * [Launch Pad Astronomy - The Sky Part 1: Local Sky and Alt-Az / Horizon Coordinates](https://www.youtube.com/watch?v=i2e0aRtwsCY) : explication des coordonnées célestes Altitude-Azimuth + très jolie visualisation des mouvements célestes en 2nde partie
 * [FloatHeadPhysics - "I finally understood why time even exists! (My mind is blown)"](https://www.youtube.com/watch?v=TcOLyqfA5k8) : explication du "temps propre relativiste" plutôt claire
 * [Le Sens of Wonder - Le voyage dans le temps est possible](https://www.youtube.com/watch?v=5_00ZcWFwyE) : une réponse sérieuse (et décevante) à la question
