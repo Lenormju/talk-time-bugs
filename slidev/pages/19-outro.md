@@ -28,6 +28,13 @@
 * Bande dessinée « Standards » par Randall Munroe, xkcd : [xkcd.com/927](https://xkcd.com/927/) (CC BY-NC 2.5)
 * Bande dessinée « ISO 8601 » par Randall Munroe, xkcd : [xkcd.com/1179](https://xkcd.com/1179/) (CC BY-NC 2.5)
 
+<style>
+.slidev-layout { font-size: 0.8em; }
+.slidev-layout h1 { font-size: 1.8em; margin-bottom: 0.3em; }
+.slidev-layout ul { margin-top: 0; margin-bottom: 0; }
+.slidev-layout li { margin-top: 0; margin-bottom: 0; line-height: 1.4; }
+</style>
+
 ---
 
 # Ressources pour aller + loin
