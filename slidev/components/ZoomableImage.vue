@@ -10,7 +10,7 @@
     @dblclick="resetTransform"
   >
     <img
-      :src="src"
+      :src="resolvedSrc"
       :alt="alt"
       class="zoomable-image"
       :style="imgStyle"
@@ -30,6 +30,9 @@ const props = defineProps({
   minScale: { type: Number, default: 0.2 },
   maxScale: { type: Number, default: 5 },
 })
+
+// props non réécrites par Slidev : on préfixe avec la base (GitHub Pages)
+const resolvedSrc = computed(() => props.src.startsWith('/') ? import.meta.env.BASE_URL + props.src.slice(1) : props.src)
 
 const scale = ref(props.initialScale)
 const translateX = ref(0)

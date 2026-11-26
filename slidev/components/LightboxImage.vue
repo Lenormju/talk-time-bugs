@@ -1,6 +1,6 @@
 <template>
   <img
-    :src="src"
+    :src="resolvedSrc"
     :alt="alt"
     v-bind="$attrs"
     class="cursor-zoom-in"
@@ -16,7 +16,7 @@
       <button class="lightbox-close" @click="close">✕</button>
       <div class="lightbox-inner" @wheel.prevent="onWheel" @mousedown="onMouseDown" @mousemove="onMouseMove" @mouseup="stopDrag" @mouseleave="stopDrag">
         <img
-          :src="src"
+          :src="resolvedSrc"
           :alt="alt"
           class="lightbox-img"
           :style="imgStyle"
@@ -37,6 +37,9 @@ const props = defineProps({
   src: { type: String, required: true },
   alt: { type: String, default: '' },
 })
+
+// props non réécrites par Slidev : on préfixe avec la base (GitHub Pages)
+const resolvedSrc = computed(() => props.src.startsWith('/') ? import.meta.env.BASE_URL + props.src.slice(1) : props.src)
 
 const open = ref(false)
 const scale = ref(1)
