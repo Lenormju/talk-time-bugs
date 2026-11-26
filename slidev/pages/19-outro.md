@@ -100,16 +100,16 @@ Tooling
 <div class="grid grid-cols-2 gap-8">
 <div class="text-center">
 
-[feedback sur Roti.express](https://app.roti.express/r/nareor)
+[feedback sur OpenFeedback](https://openfeedback.io/TuVz71X3E6zknMruMT7R/2026-12-04/10)
 
-<img src="../images/qr-code-feedback-alpescraft.png" style="margin-bottom: 2rem;" />
+<img src="../images/qr-code-feedback-devfest-lyon.png" style="margin-bottom: 2rem;" />
 
 </div>
 <div class="text-center">
 
 [code des slides sur GitHub](https://github.com/Lenormju/talk-time-bugs)
 
-<img src="../images/qr-code-github-alpescraft.png" style="margin-bottom: 2rem;" />
+<img src="../images/qr-code-github-devfest-lyon.png" style="margin-bottom: 2rem;" />
 
 </div>
 </div>
