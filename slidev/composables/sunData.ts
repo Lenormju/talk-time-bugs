@@ -1,21 +1,21 @@
 // Source unique des durées de jour affichées dans le talk (slides « Pourquoi s'infliger ça ? »
 // et « Avez-vous remarqué ? », via SunDuration, et repères de WorkAndSchoolSchedule).
 //
-// À REFAIRE à chaque conférence : ne changer que la période `today` ci-dessous.
-// Données : Paris (48.8566 N / 2.3522 E), API
-// https://api.sunrise-sunset.org/json?lat=48.8566&lng=2.3522&date=YYYY-MM-DD&formatted=0&tzid=Europe/Paris
+// À REFAIRE à chaque conférence : la période `today`, et les solstices si la ville change.
+// Données : ville du talk, ici Lyon (45.7640 N / 4.8357 E) pour le DevFest Lyon ; Paris (48.8566 N / 2.3522 E) jusqu'à AlpesCraft. API
+// https://api.sunrise-sunset.org/json?lat=45.7640&lng=4.8357&date=YYYY-MM-DD&formatted=0&tzid=Europe/Paris
 // Toutes les heures sont décimales et exprimées en heure d'été (UTC+2) : l'API répond en UTC+1 en hiver,
 // donc ajouter 1 h aux lever/coucher d'hiver (le référentiel est celui de la frise de WorkAndSchoolSchedule).
-//   - solstice d'hiver 2026-12-21 : lever 08:41:09, coucher 16:56:08 (UTC+1) -> 9.686 / 17.936
-//   - aujourd'hui 2026-11-17      : lever 08:02:42, coucher 17:08:22 (UTC+1) -> 9.045 / 18.139
-//   - solstice d'été 2026-06-21   : lever 05:46:55, coucher 21:57:54 (UTC+2) -> 5.782 / 21.965
+//   - solstice d'hiver 2026-12-21 : lever 08:18:31, coucher 16:58:54 (UTC+1) -> 9.309 / 17.982
+//   - aujourd'hui 2026-12-04      : lever 08:04:31, coucher 16:57:09 (UTC+1) -> 9.075 / 17.953
+//   - solstice d'été 2026-06-21   : lever 05:50:47, coucher 21:34:10 (UTC+2) -> 5.846 / 21.569
 
 export type SunPeriod = 'winter' | 'today' | 'summer'
 
 export const sunPeriods: Record<SunPeriod, { label: string, rise: number, set: number, color: string, border: string }> = {
-  winter: { label: "Solstice d'hiver", rise: 9.686, set: 17.936, color: 'rgba(147,197,253,0.3)', border: 'rgba(147,197,253,0.5)' },
-  today:  { label: "Aujourd'hui (17 novembre)", rise: 9.045, set: 18.139, color: 'rgba(134,239,172,0.3)', border: 'rgba(134,239,172,0.5)' },
-  summer: { label: "Solstice d'été", rise: 5.782, set: 21.965, color: 'rgba(253,224,71,0.3)', border: 'rgba(253,224,71,0.5)' },
+  winter: { label: "Solstice d'hiver", rise: 9.309, set: 17.982, color: 'rgba(147,197,253,0.3)', border: 'rgba(147,197,253,0.5)' },
+  today:  { label: "Aujourd'hui (4 décembre)", rise: 9.075, set: 17.953, color: 'rgba(134,239,172,0.3)', border: 'rgba(134,239,172,0.5)' },
+  summer: { label: "Solstice d'été", rise: 5.846, set: 21.569, color: 'rgba(253,224,71,0.3)', border: 'rgba(253,224,71,0.5)' },
 }
 
 // Axe des heures de WorkAndSchoolSchedule : x(h) = 20 + 40·h dans un viewBox de 1000,

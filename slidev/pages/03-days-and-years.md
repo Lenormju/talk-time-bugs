@@ -61,8 +61,8 @@ le 31 août → « 31 septembre » → 1er octobre
   <li v-click="1">jour solaire ? <span v-click="2">civil ?</span>
     <ul>
       <li v-click="3">jour solaire : centré sur midi solaire (zénith)</li>
-      <li v-click="4">aujourd'hui le 17 novembre : 8:02 (CET) --> 17:08 (CET)</li>
-      <li v-click="5">donc midi solaire à (8:02+17:08)/2 = 12:35 (CET)</li>
+      <li v-click="4">aujourd'hui le 4 décembre à Lyon : 8:05 (CET) --> 16:57 (CET)</li>
+      <li v-click="5">donc midi solaire à (8:05+16:57)/2 = 12:31 (CET)</li>
       <li v-click="6">donc midi solaire à pas du tout "midi"</li>
     </ul>
   </li>
