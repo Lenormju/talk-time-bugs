@@ -102,17 +102,29 @@ Sources :
 -->
 
 ---
+clicks: 1
+---
 
 # Problèmes du temps
 
 <ul>
-  <li>Non-unicité : DST, timezones, <s>leap seconds</s></li>
-  <li>Non-monotonicité : DST, timezones, <s>leap seconds</s></li>
-  <li>Non-continuité : DST, timezones, <s>leap seconds</s></li>
-  <li>Non-homogénéité : DST, leap years, timezones, <s>leap seconds</s></li>
-  <li>Non-constance : DST, leap years, timezones, <s>leap seconds</s></li>
-  <li>Non-standardized : dates and time formats, <s>leap seconds</s></li>
+  <li>Non-unicité : DST, timezones, <span class="strike" :class="{ struck: $clicks >= 1 }">leap seconds</span></li>
+  <li>Non-monotonicité : DST, timezones, <span class="strike" :class="{ struck: $clicks >= 1 }">leap seconds</span></li>
+  <li>Non-continuité : DST, timezones, <span class="strike" :class="{ struck: $clicks >= 1 }">leap seconds</span></li>
+  <li>Non-homogénéité : DST, leap years, timezones, <span class="strike" :class="{ struck: $clicks >= 1 }">leap seconds</span></li>
+  <li>Non-constance : DST, leap years, timezones, <span class="strike" :class="{ struck: $clicks >= 1 }">leap seconds</span></li>
+  <li>Non-standardized : dates and time formats, <span class="strike" :class="{ struck: $clicks >= 1 }">leap seconds</span></li>
 </ul>
+
+<style>
+.strike {
+  background: linear-gradient(currentColor, currentColor) no-repeat left 55% / 0% 0.1em;
+  transition: background-size 0.8s ease-in-out;
+}
+.strike.struck {
+  background-size: 100% 0.1em;
+}
+</style>
 
 ---
 clicks: 10
