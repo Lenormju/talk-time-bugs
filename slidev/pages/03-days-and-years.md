@@ -9,11 +9,11 @@ Vraiment très compliqué ...
 ```python {2|1|3|3,4|3-5|3-6|3-7}
 import datetime
 
-today = datetime.date.today()  # 17 novembre 2026
-today.replace(day=today.day + 14)  # ValueError: day 31 must be in range 1..30 for month 11 in year 2026
-# « dans 14 jours » : marchait hier, plus aujourd'hui
-today.replace(month=today.month + 1)  # 17 décembre 2026
-# « le mois prochain » : marche aujourd'hui, pas en décembre
+today = datetime.date.today()  # 4 décembre 2026
+today.replace(day=today.day + 28)  # ValueError: day 32 must be in range 1..31 for month 12 in year 2026
+# « dans 4 semaines » : marchait hier, plus aujourd'hui
+today.replace(month=today.month + 1)  # ValueError: month must be in 1..12, not 13
+# « le mois prochain » : marchait la semaine dernière, plus aujourd'hui
 ```
 
 </v-click>
