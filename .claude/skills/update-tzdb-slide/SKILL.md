@@ -1,6 +1,6 @@
 ---
 name: update-tzdb-slide
-description: Mettre à jour la slide « Qui a une copie de tzdata ? » (TzdbLayers.vue) avec les versions de tzdata actuelles — à utiliser quand l'utilisateur demande de rafraîchir/mettre à jour cette slide ou ses chiffres.
+description: Mettre à jour la slide « Qui déploie quelle version de tzdata ? » (TzdbLayers.vue) avec les versions de tzdata actuelles — à utiliser quand l'utilisateur demande de rafraîchir/mettre à jour cette slide ou ses chiffres.
 ---
 
 La procédure complète est dans `tools/tzdb/README.md` : la lire d'abord, puis la suivre.

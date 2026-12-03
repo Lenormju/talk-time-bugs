@@ -5,7 +5,7 @@
 // procédure complète dans tools/tzdb/README.md et dans le skill update-tzdb-slide).
 // Ici : uniquement la mise en page, les libellés et la logique de couleur. Un clic par grappe (avec le trait qui la relie à sa source), dans
 // l'ordre : distributions, ce qui lit le système, images ; autres systèmes ; copies embarquées, via Intl ;
-// bibliothèques, via PyPI ; clic 9 = comparaison des versions à 2026f et question finale.
+// bibliothèques, via PyPI ; clic 9 = comparaison des versions à 2026f ; clic 10 = couleurs des badges (élément `.question` vide).
 import data from '../data/tzdb-versions.json'
 
 const LATEST = data.meta.latest
@@ -35,23 +35,26 @@ const clusters: Cluster[] = [
   {
     id: 'autres', click: 4, x: 180, y: 95, w: 205, title: 'Autres systèmes',
     items: [
-      { name: 'Windows 11', note: 'KB5127648', version: v('windows11') },
-      { name: 'Android', note: 'module', version: v('android') },
+      { name: 'Windows 11', note: 'KB5132061', version: v('windows11') },
+      { name: 'Android', note: 'com.android.tzdata', version: v('android') },
     ],
   },
   {
     id: 'node', click: 5, x: 390, y: 95, w: 145, title: 'Node (ICU)',
     items: [
-      { name: 'Node 20', version: v('node20') },
-      { name: 'Node 22.21', version: v('node22_21') },
-      { name: 'Node 22.23', version: v('node22_23') },
+      { name: 'Node 20', note: 'EOL', version: v('node20') },
+      { name: 'Node 22', version: v('node22') },
+      { name: 'Node 24', version: v('node24') },
+      { name: 'Node 26', version: v('node26') },
+      { name: 'Node 27', note: 'alpha', version: v('node27') },
     ],
   },
   {
     id: 'copies', click: 7, x: 540, y: 95, w: 203, title: 'Autres copies embarquées',
     items: [
       { name: 'JVM 17', note: 'tzdb.dat', version: v('jvm17') },
-      { name: 'Go 1.27', version: v('go127') },
+      { name: 'Go 1.27', note: 'zoneinfo.zip', version: v('go127') },
+      { name: 'Go 1.27', note: 'binaire', version: v('go127_bin') },
       { name: 'PostgreSQL 18', note: 'par défaut', version: v('postgres18') },
       { name: 'PHP 8.4', version: v('php84') },
       { name: 'PHP 8.3', version: v('php83') },
@@ -80,6 +83,7 @@ const clusters: Cluster[] = [
       { name: 'MySQL' },
       { name: 'Python', note: 'zoneinfo' },
       { name: '.NET', note: 'TimeZoneInfo' },
+      { name: 'Go', note: 'time.LoadLocation' },
       { name: 'Ruby', note: 'tzinfo' },
       { name: 'Rust', note: 'jiff' },
       { name: 'C++', note: 'libstdc++' },
@@ -131,8 +135,8 @@ const path = (e: Edge) => {
   return `M ${e.x1} ${e.y1} C ${e.x1} ${e.y1 + dy}, ${e.x2} ${e.y2 - dy}, ${e.x2} ${e.y2}`
 }
 
-// Niveau d'un badge par rapport à LATEST ; les couleurs ne s'appliquent qu'une fois la question finale
-// révélée (voir le CSS : `.question` sans la classe `slidev-vclick-hidden`) ; les badges à jour (`ok`) se colorent en même
+// Niveau d'un badge par rapport à LATEST ; les couleurs ne s'appliquent qu'une fois l'élément final (clic 10)
+// révélé (voir le CSS : `.question` sans la classe `slidev-vclick-hidden`) ; les badges à jour (`ok`) se colorent en même
 // temps que les autres (la source aussi)
 function level(version?: string): string {
   if (!version) return ''
@@ -184,7 +188,8 @@ function level(version?: string): string {
       <span class="badge">jiff 1.0.0</span>
     </div>
 
-    <div v-click="10" class="question">Quel est le tzdata de ce que je déploie ?</div>
+    <!-- Élément vide : pas de texte, mais il fait le clic 10, qui déclenche les couleurs des badges (voir le CSS) -->
+    <div v-click="10" class="question"></div>
   </div>
   </div>
 </template>

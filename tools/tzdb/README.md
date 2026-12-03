@@ -1,6 +1,6 @@
-# Mettre à jour la slide « Qui a une copie de tzdata ? »
+# Mettre à jour la slide « Qui déploie quelle version de tzdata ? »
 
-Slide : `slidev/pages/05-timezones.md` (section « Qui a une copie de tzdata ? ») → composant `slidev/components/TzdbLayers.vue`.
+Slide : `slidev/pages/05-timezones.md` (section « Qui déploie quelle version de tzdata ? ») → composant `slidev/components/TzdbLayers.vue`.
 
 | Quoi | Où |
 |---|---|
@@ -23,7 +23,7 @@ Couleurs : `ok` = dernière release IANA, `late` = la précédente ou mieux, `ol
 
 ## Pièges connus
 - `latest_date` est la date du tag signé (UTC) ; les notes l'affichent en heure de Paris.
-- `mysql:9` répond `2026e-rearguard` (même release, autre format) : normal.
+- `mysql:9` répond `20XXx-rearguard` (ex. `2026f-rearguard` : même release, autre format) : normal.
 - `ubuntu:*`/`alpine:*` sans tzdata → `∅` (c'est voulu : c'est le message de la slide).
 - Les images sont tirées avec `--pull=newer` : le relevé reflète le jour J, pas un cache.
 - Les archives PDF de `archive/public/` ne sont pas régénérées par la CI (voir CLAUDE.md).

@@ -2,7 +2,7 @@
 # /// script
 # requires-python = ">=3.10"
 # ///
-"""Relève les versions de tzdata affichées par la slide « Qui a une copie de tzdata ? ».
+"""Relève les versions de tzdata affichées par la slide « Qui déploie quelle version de tzdata ? ».
 
 Écrit slidev/data/tzdb-versions.json (lu par slidev/components/TzdbLayers.vue) et affiche le diff.
 Tout passe par podman (conteneurs jetables) : rien n'est installé sur l'hôte.
@@ -98,11 +98,18 @@ PROBES = {
     "alpine322": lambda: find_version(podman("docker.io/library/alpine:3.22", ALP + "apk info tzdata | head -1")),
     # Node : ICU embarqué
     "node20": lambda: find_version(podman("docker.io/library/node:20", "node -p process.versions.tz")),
-    "node22_21": lambda: find_version(podman("docker.io/library/node:22.21", "node -p process.versions.tz")),
-    "node22_23": lambda: find_version(podman("docker.io/library/node:22.23", "node -p process.versions.tz")),
+    "node22": lambda: find_version(podman("docker.io/library/node:22", "node -p process.versions.tz")),
+    "node24": lambda: find_version(podman("docker.io/library/node:24", "node -p process.versions.tz")),
+    "node26": lambda: find_version(podman("docker.io/library/node:26", "node -p process.versions.tz")),
+    # Node 27 : pas de tag `node:27` avant la sortie (2027-04-22) ; alpha figée, à remplacer par `node:27` ensuite
+    "node27": lambda: find_version(podman("docker.io/library/node:27.0.0-alpha.0.2.0-trixie", "node -p process.versions.tz")),
     # Copies embarquées
     "jvm17": lambda: find_version(podman("docker.io/library/eclipse-temurin:17", 'grep -a -o -m1 -E "20[0-9]{2}[a-z]" "$JAVA_HOME/lib/tzdb.dat" | head -1')),
+    # Go : `zoneinfo.zip` de GOROOT (fichier livré avec la toolchain) et copie `time/tzdata` compilée dans le binaire
+    # (-tags timetzdata) viennent de la même source : `DATA=` de update.bash de la toolchain utilisée À LA COMPILATION.
+    # La version n'est pas lisible dans un binaire : on la déduit de la toolchain (cf. notes : test Havana pour confirmer).
     "go127": lambda: find_version(podman("docker.io/library/golang:1.27", "grep -E '^DATA=' /usr/local/go/lib/time/update.bash")),
+    "go127_bin": lambda: find_version(podman("docker.io/library/golang:1.27", "grep -E '^DATA=' /usr/local/go/lib/time/update.bash")),
     "php84": lambda: php("docker.io/library/php:8.4-cli"),
     "php83": lambda: php("docker.io/library/php:8.3-cli"),
     # Bibliothèques (installées dans un conteneur jetable)
@@ -120,7 +127,7 @@ PROBES = {
     "img_golang127": lambda: zi("docker.io/library/golang:1.27"),
     "img_postgres17": lambda: zi("docker.io/library/postgres:17"),
     "img_mariadb11": lambda: zi("docker.io/library/mariadb:11"),  # base Ubuntu 24.04 avec tzdata installé
-    "img_mysql9": lambda: zi("docker.io/library/mysql:9"),  # « 2026e-rearguard » : même release, autre format
+    "img_mysql9": lambda: zi("docker.io/library/mysql:9"),  # « 2026f-rearguard » : même release, autre format
     "img_ubuntu2404": lambda: zi("docker.io/library/ubuntu:24.04"),
     "img_alpine322": lambda: zi("docker.io/library/alpine:3.22"),
 }
