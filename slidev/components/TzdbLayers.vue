@@ -35,14 +35,14 @@ const clusters: Cluster[] = [
     ],
   },
   {
-    id: 'autres', click: 4, x: 180, y: 95, w: 205, title: 'Autres systèmes',
+    id: 'autres', click: 4, x: 180, y: 95, w: 212, title: 'Autres systèmes',
     items: [
       { name: 'Windows 11', note: 'KB5132061', version: v('windows11') },
       { name: 'Android', note: 'com.android.tzdata', version: v('android') },
     ],
   },
   {
-    id: 'node', click: 5, x: 390, y: 95, w: 145, title: 'Node (ICU)',
+    id: 'node', click: 5, x: 397, y: 95, w: 148, title: 'Node (ICU)',
     items: [
       { name: 'Node 20', note: 'EOL', version: v('node20') },
       { name: 'Node 22', version: v('node22') },
@@ -52,7 +52,7 @@ const clusters: Cluster[] = [
     ],
   },
   {
-    id: 'copies', click: 7, x: 540, y: 95, w: 203, title: 'Autres copies embarquées',
+    id: 'copies', click: 7, x: 550, y: 95, w: 207, title: 'Autres copies embarquées',
     items: [
       { name: 'JVM 17', note: 'tzdb.dat', version: v('jvm17') },
       { name: 'Go 1.27', note: 'zoneinfo.zip', version: v('go127') },
@@ -65,7 +65,7 @@ const clusters: Cluster[] = [
     ],
   },
   {
-    id: 'libs', click: 8, x: 748, y: 95, w: 192, title: 'Bibliothèques',
+    id: 'libs', click: 8, x: 762, y: 95, w: 229, title: 'Bibliothèques',
     items: [
       { name: 'tzdata', lang: 'py', pkg: pkg('lib_py_tzdata'), version: v('lib_py_tzdata') },
       { name: 'pytz', lang: 'py', pkg: pkg('lib_py_pytz'), version: v('lib_py_pytz') },
@@ -76,7 +76,7 @@ const clusters: Cluster[] = [
       { name: 'chrono-tz', lang: 'rs', pkg: pkg('lib_rs_chrono_tz'), version: v('lib_rs_chrono_tz') },
       { name: 'jiff-tzdb', lang: 'rs', pkg: pkg('lib_rs_jiff_tzdb'), version: v('lib_rs_jiff_tzdb') },
       { name: 'tzinfo-data', lang: 'rb', pkg: pkg('lib_rb_tzinfo_data'), version: v('lib_rb_tzinfo_data') },
-      { name: 'tzdata', lang: 'ex', note: 'MAJ auto', pkg: pkg('lib_ex_tzdata'), version: v('lib_ex_tzdata') },
+      { name: 'tzdata', lang: 'ex', note: '(MAJ auto)', pkg: pkg('lib_ex_tzdata'), version: v('lib_ex_tzdata') },
     ],
   },
   {
@@ -111,7 +111,7 @@ const clusters: Cluster[] = [
     items: [{ name: 'luxon', lang: 'js' }, { name: 'date-fns-tz', lang: 'js' }, { name: 'polyfill Temporal', lang: 'js' }],
   },
   {
-    id: 'pypi', click: 9, x: 700, y: 345, w: 240, title: 'Via le paquet tzdata',
+    id: 'pypi', click: 9, x: 751, y: 345, w: 240, title: 'Via le paquet tzdata',
     items: [{ name: 'python-dateutil 3', lang: 'py' }, { name: 'arrow', lang: 'py' }, { name: 'pendulum', lang: 'py' }],
   },
 ]
@@ -121,7 +121,7 @@ const byId = Object.fromEntries(clusters.map((c) => [c.id, c]))
 const center = (c: Cluster) => c.x + c.w / 2
 
 // Source en haut
-const source = { x: 350, y: 0, w: 240, h: 50 }
+const source = { x: 375, y: 0, w: 240, h: 50 }
 
 type Edge = { click: number; x1: number; y1: number; x2: number; y2: number }
 const edges: Edge[] = []
@@ -155,7 +155,7 @@ function level(version?: string): string {
 <template>
   <div class="tzdb-wrap">
   <div class="tzdb-graph">
-    <svg class="edges" viewBox="0 0 940 500">
+    <svg class="edges" viewBox="0 0 991 500">
       <path
         v-for="(e, i) in edges"
         :key="i"
@@ -201,14 +201,14 @@ function level(version?: string): string {
 <style scoped>
 .tzdb-wrap {
   width: 846px;
-  height: 450px;
+  height: 427px;
   margin: 0 auto;
 }
 .tzdb-graph {
   position: relative;
-  width: 940px;
+  width: 991px;
   height: 500px;
-  transform: scale(0.9);
+  transform: scale(0.854);
   transform-origin: top left;
 }
 .edges {
@@ -280,7 +280,7 @@ function level(version?: string): string {
   opacity: 0.7;
 }
 .version {
-  margin-left: 0.5rem;
+  margin-left: 0.25rem;
   padding: 0 0.4rem;
   border-radius: 999px;
   font-family: ui-monospace, 'Fira Code', monospace;
