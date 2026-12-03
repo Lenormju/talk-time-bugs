@@ -16,24 +16,67 @@ duration: 45min
 
 ---
 layout: default
-class: text-center thanks-hosts
+class: text-center sponsors-devfest
 ---
 
-# Merci à nos hôtes !
+# Nos sponsors DevFest Lyon 2026
+<p class="opacity-70 -mt-2">Merci à eux !</p>
 
-<div class="hosts">
-  <div class="host">
-    <img src="./images/alpescraft/alpescraft.png" style="height:220px" />
+<div class="tiers">
+  <div class="tier">
+    <div class="label">Gold</div>
+    <div class="logos">
+    <img src="./images/devfest/bpce.webp" style="height:56px" />
+    </div>
   </div>
-  <div class="host">
-    <img src="./images/bdxio/zenika.png" style="height:80px" />
+  <div class="tier">
+    <div class="label">Silver</div>
+    <div class="logos">
+    <img src="./images/devfest/webnet.svg" style="height:34px" />
+    <img src="./images/devfest/agixis.svg" style="height:34px" />
+    <img src="./images/devfest/zenika.svg" style="height:34px" />
+    <img src="./images/devfest/hoppr.svg" style="height:34px" />
+    <img src="./images/devfest/cbtw.webp" style="height:50px" />
+    <img src="./images/devfest/sogelink.webp" style="height:30px" />
+    <img src="./images/devfest/sqli.webp" style="height:50px" />
+    <img src="./images/devfest/sopra.svg" style="height:34px" />
+    <img src="./images/devfest/overkiz.webp" style="height:46px" />
+    <img src="./images/devfest/elastic.svg" style="height:34px" />
+    <img src="./images/devfest/bedrock.svg" style="height:34px" />
+    <img src="./images/devfest/shodo.webp" style="height:46px" />
+    </div>
+  </div>
+  <div class="tier">
+    <div class="label">Digital</div>
+    <div class="logos">
+    <img src="./images/devfest/feelinjob.svg" style="height:34px" />
+    <img src="./images/devfest/axopen.webp" style="height:30px" />
+    <img src="./images/devfest/talan.svg" style="height:34px" />
+    <img src="./images/devfest/docugenerate.webp" style="height:30px" />
+    <img src="./images/devfest/calopsys.webp" style="height:46px" />
+    </div>
+  </div>
+  <div class="tier">
+    <div class="label">Meet &amp; Greet</div>
+    <div class="logos">
+    <img src="./images/devfest/sii.webp" style="height:34px" />
+    </div>
+  </div>
+  <div class="tier">
+    <div class="label">Partenaire</div>
+    <div class="logos">
+    <img src="./images/devfest/google.webp" style="height:40px" />
+    </div>
   </div>
 </div>
 
 <style>
-.hosts { display: flex; justify-content: center; align-items: center; gap: 6rem; margin-top: 2.5rem; }
-.host { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-.host img { width: auto; object-fit: contain; }
+.sponsors-devfest h1 { margin-bottom: 0.2rem; }
+.tiers { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+.tier { display: flex; align-items: center; gap: 14px; }
+.tier .label { width: 90px; text-align: left; font-size: 0.7rem; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.05em; }
+.tier .logos { flex: 1; max-width: 880px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 18px; }
+.tier img { width: auto; max-width: 130px; object-fit: contain; }
 </style>
 
 ---

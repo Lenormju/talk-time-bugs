@@ -60,7 +60,7 @@ onUnmounted(() => {
   <div v-if="shouldShow && isTimeVisible" class="time-display">
     {{ currentTime }}
   </div>
-  <img src="./images/logo_devfest_lyon.png" class="logo-display" />
+  <img src="./images/devfest/logo_devfest_lyon.png" class="logo-display" />
 </template>
 
 <style scoped>
