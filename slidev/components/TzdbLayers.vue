@@ -107,7 +107,7 @@ const clusters: Cluster[] = [
     ],
   },
   {
-    id: 'intl', click: 6, x: 425, y: 275, w: 215, title: 'Via Intl (ICU de Node)',
+    id: 'intl', click: 6, x: 425, y: 285, w: 215, title: 'Via Intl (ICU de Node)',
     items: [{ name: 'luxon', lang: 'js' }, { name: 'date-fns-tz', lang: 'js' }, { name: 'polyfill Temporal', lang: 'js' }],
   },
   {
@@ -301,7 +301,7 @@ function level(version?: string): string {
 }
 .jiff-sticker {
   position: absolute;
-  left: 640px;
+  left: 650px;
   top: 277px;
   width: 112px;
   transform: rotate(-8deg);
