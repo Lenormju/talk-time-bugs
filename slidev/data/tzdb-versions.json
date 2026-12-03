@@ -39,14 +39,14 @@
     "lib_rs_jiff_tzdb": "2026f",
     "lib_rb_tzinfo_data": "2026f",
     "lib_ex_tzdata": "2026f",
-    "img_python314": "2026f",
-    "img_node22": "2026f",
+    "img_python315": "2026f",
+    "img_node26": "2026f",
     "img_golang127": "2026f",
-    "img_postgres17": "2026f",
-    "img_mysql9": "2026f",
-    "img_mariadb11": "2026f",
-    "img_ubuntu2404": "∅",
-    "img_alpine322": "∅"
+    "img_postgres19": "2026f",
+    "img_mysql97": "2026f",
+    "img_mariadb123": "2026f",
+    "img_ubuntu2604": "∅",
+    "img_alpine324": "∅"
   },
   "libs": {
     "lib_py_tzdata": "2026.6",

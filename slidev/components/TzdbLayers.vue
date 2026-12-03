@@ -96,14 +96,14 @@ const clusters: Cluster[] = [
   {
     id: 'images', click: 3, x: 225, y: 275, w: 190, title: 'Images de conteneurs',
     items: [
-      { name: 'python:3.14', version: v('img_python314') },
-      { name: 'node:22', version: v('img_node22') },
+      { name: 'python:3.15', version: v('img_python315') },
+      { name: 'node:26', version: v('img_node26') },
       { name: 'golang:1.27', version: v('img_golang127') },
-      { name: 'postgres:17', version: v('img_postgres17') },
-      { name: 'mysql:9', version: v('img_mysql9') },
-      { name: 'mariadb:11', version: v('img_mariadb11') },
-      { name: 'ubuntu:24.04', version: v('img_ubuntu2404') },
-      { name: 'alpine:3.22', version: v('img_alpine322') },
+      { name: 'postgres:19', version: v('img_postgres19') },
+      { name: 'mysql:9.7', version: v('img_mysql97') },
+      { name: 'mariadb:12.3', version: v('img_mariadb123') },
+      { name: 'ubuntu:26.04', version: v('img_ubuntu2604') },
+      { name: 'alpine:3.24', version: v('img_alpine324') },
     ],
   },
   {

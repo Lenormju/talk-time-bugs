@@ -133,14 +133,14 @@ PROBES = {
     "lib_ex_tzdata": lambda: find_version(podman("docker.io/library/elixir:latest", ELIXIR)),
     "lib_rb_tzinfo_data": lambda: find_version(podman("docker.io/library/ruby:latest", "gem install -q tzinfo-data >/dev/null 2>&1; ruby -e 'require \"tzinfo/data\"; puts TZInfo::Data::Version::TZDATA'")),
     # Images de conteneurs (tzdata livré avec l'image, pas installé par nous)
-    "img_python314": lambda: zi("docker.io/library/python:3.14"),
-    "img_node22": lambda: zi("docker.io/library/node:22"),
+    "img_python315": lambda: zi("docker.io/library/python:3.15"),
+    "img_node26": lambda: zi("docker.io/library/node:26"),
     "img_golang127": lambda: zi("docker.io/library/golang:1.27"),
-    "img_postgres17": lambda: zi("docker.io/library/postgres:17"),
-    "img_mariadb11": lambda: zi("docker.io/library/mariadb:11"),  # base Ubuntu 24.04 avec tzdata installé
-    "img_mysql9": lambda: zi("docker.io/library/mysql:9"),  # « 2026f-rearguard » : même release, autre format
-    "img_ubuntu2404": lambda: zi("docker.io/library/ubuntu:24.04"),
-    "img_alpine322": lambda: zi("docker.io/library/alpine:3.22"),
+    "img_postgres19": lambda: zi("docker.io/library/postgres:19"),
+    "img_mariadb123": lambda: zi("docker.io/library/mariadb:12.3"),  # base Ubuntu 24.04 avec tzdata installé
+    "img_mysql97": lambda: zi("docker.io/library/mysql:9.7"),  # « 2026f-rearguard » : même release, autre format
+    "img_ubuntu2604": lambda: zi("docker.io/library/ubuntu:26.04"),
+    "img_alpine324": lambda: zi("docker.io/library/alpine:3.24"),
 }
 
 # clé -> comment la relever à la main (affiché par --list et en fin de relevé)
