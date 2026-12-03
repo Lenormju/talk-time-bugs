@@ -84,6 +84,15 @@ ELIXIR = (
 )
 NPM = "cd /tmp && npm i --silent --no-audit --no-fund {pkg} >/dev/null 2>&1; {js}"
 
+FEDORA_RELEASE: list[str] = []  # numéro de release de l'image fedora:latest (affiché dans « Fedora NN »), rempli par la sonde
+
+
+def fedora() -> str:
+    out = podman("registry.fedoraproject.org/fedora:latest", ". /etc/os-release; echo release=$VERSION_ID; dnf install -y -q tzdata >/dev/null 2>&1; rpm -q tzdata")
+    FEDORA_RELEASE[:] = [re.search(r"release=(\d+)", out).group(1)]
+    return find_version(out)
+
+
 # clé -> sonde (fonction sans argument). Les clés absentes de PROBES sont MANUELLES (voir MANUAL).
 PROBES = {
     # Distributions (paquet tzdata installé dans un conteneur frais)
@@ -92,7 +101,7 @@ PROBES = {
     "ubuntu2404": lambda: zi("docker.io/library/ubuntu:24.04", DEB),
     "ubuntu2604": lambda: zi("docker.io/library/ubuntu:26.04", DEB),
     # Fedora (tag latest) et Arch (rolling) : version du paquet
-    "fedora": lambda: find_version(podman("registry.fedoraproject.org/fedora:latest", "dnf install -y -q tzdata >/dev/null 2>&1; rpm -q tzdata")),
+    "fedora": lambda: fedora(),
     "arch": lambda: find_version(podman("docker.io/library/archlinux:latest", "pacman -Sy --noconfirm tzdata >/dev/null 2>&1; pacman -Q tzdata")),
     # Alpine n'a pas de tzdata.zi : on lit la version du paquet (« tzdata-2026f-r0 »)
     "alpine322": lambda: find_version(podman("docker.io/library/alpine:3.22", ALP + "apk info tzdata | head -1")),
@@ -257,6 +266,9 @@ def main() -> int:
             else:
                 data["versions"][k] = v
                 print(f"  ✓ {k} = {v}")
+
+    if FEDORA_RELEASE:
+        data["meta"]["fedora_release"] = FEDORA_RELEASE[0]
 
     # 2bis. numéros de version des bibliothèques (champ « libs » du JSON)
     data.setdefault("libs", {})

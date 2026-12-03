@@ -3,7 +3,8 @@
     "snapshot_date": "2026-12-03",
     "latest": "2026f",
     "latest_date": "2026-10-28T06:16:49Z",
-    "late_since": "2026e"
+    "late_since": "2026e",
+    "fedora_release": "45"
   },
   "versions": {
     "debian12": "2026f",

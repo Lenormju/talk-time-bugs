@@ -29,7 +29,7 @@ const clusters: Cluster[] = [
       { name: 'Ubuntu 22.04', version: v('ubuntu2204') },
       { name: 'Ubuntu 24.04', version: v('ubuntu2404') },
       { name: 'Ubuntu 26.04', version: v('ubuntu2604') },
-      { name: 'Fedora', version: v('fedora') },
+      { name: `Fedora ${data.meta.fedora_release}`, version: v('fedora') },
       { name: 'Alpine 3.22', version: v('alpine322') },
       { name: 'Arch', note: 'rolling', version: v('arch') },
     ],
