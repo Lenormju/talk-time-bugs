@@ -56,8 +56,10 @@ const clusters: Cluster[] = [
       { name: 'Go 1.27', note: 'zoneinfo.zip', version: v('go127') },
       { name: 'Go 1.27', note: 'binaire', version: v('go127_bin') },
       { name: 'PostgreSQL 18', note: 'par défaut', version: v('postgres18') },
+      { name: 'PHP 8.3', note: 'EOL (hors sécu)', version: v('php83') },
       { name: 'PHP 8.4', version: v('php84') },
-      { name: 'PHP 8.3', version: v('php83') },
+      { name: 'PHP 8.5', version: v('php85') },
+      { name: 'PHP 8.6', version: v('php86') },
     ],
   },
   {
@@ -292,7 +294,7 @@ function level(version?: string): string {
 .jiff-sticker {
   position: absolute;
   left: 640px;
-  top: 232px;
+  top: 277px;
   width: 112px;
   transform: rotate(-8deg);
   pointer-events: none;

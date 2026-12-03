@@ -26,6 +26,8 @@
     "postgres18": "2026f",
     "php84": "2026f",
     "php83": "2026a",
+    "php85": "2026f",
+    "php86": "2026f",
     "lib_py_tzdata": "2026f",
     "lib_py_pytz": "2026f",
     "lib_js_moment": "2026f",

@@ -112,6 +112,8 @@ PROBES = {
     "go127_bin": lambda: find_version(podman("docker.io/library/golang:1.27", "grep -E '^DATA=' /usr/local/go/lib/time/update.bash")),
     "php84": lambda: php("docker.io/library/php:8.4-cli"),
     "php83": lambda: php("docker.io/library/php:8.3-cli"),
+    "php85": lambda: php("docker.io/library/php:8.5-cli"),
+    "php86": lambda: php("docker.io/library/php:8.6-cli"),
     # Bibliothèques (installées dans un conteneur jetable)
     "lib_py_tzdata": lambda: find_version(podman("docker.io/library/python:3.14", "pip install -q tzdata >/dev/null 2>&1; python -c 'import tzdata;print(tzdata.IANA_VERSION)'")),
     "lib_py_pytz": lambda: find_version(podman("docker.io/library/python:3.14", "pip install -q pytz >/dev/null 2>&1; python -c 'import pytz;print(pytz.OLSON_VERSION)'")),
