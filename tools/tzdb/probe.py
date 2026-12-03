@@ -145,6 +145,57 @@ MANUAL = {
 }
 
 
+def _get(url: str) -> bytes:
+    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "talk-time-bugs-probe"}), timeout=30).read()
+
+
+def _maven(path: str) -> str:
+    """<release> de maven-metadata.xml (l'index de recherche Solr est en retard : ne pas l'utiliser)."""
+    return re.search(r"<release>([^<]+)</release>", _get(f"https://repo1.maven.org/maven2/{path}/maven-metadata.xml").decode()).group(1)
+
+
+def _is_pre(v: str) -> bool:
+    return bool(re.search(r"[A-Za-z-]", v))
+
+
+def _key(v: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in re.findall(r"\d+", v)[:3])
+
+
+def _maven_all(path: str) -> list[str]:
+    return re.findall(r"<version>([^<]+)</version>", _get(f"https://repo1.maven.org/maven2/{path}/maven-metadata.xml").decode())
+
+
+def _crate(name: str) -> list[str]:
+    d = json.loads(_get(f"https://crates.io/api/v1/crates/{name}"))
+    return [d["crate"]["max_stable_version"]] + [x["num"] for x in d["versions"] if not x["yanked"]]
+
+
+# clé (la même que dans "versions") -> toutes les versions publiées du paquet (hors retirées). Le numéro affiché à côté du
+# nom est la plus récente version stable (celle que les sondes ci-dessus installent) ; les pré-versions plus récentes
+# sont seulement signalées dans la sortie du script.
+LIB_SOURCES = {
+    "lib_py_tzdata": lambda: list(json.loads(_get("https://pypi.org/pypi/tzdata/json"))["releases"]),
+    "lib_py_pytz": lambda: list(json.loads(_get("https://pypi.org/pypi/pytz/json"))["releases"]),
+    "lib_js_moment": lambda: list(json.loads(_get("https://registry.npmjs.org/moment-timezone"))["versions"]),
+    "lib_java_joda": lambda: _maven_all("joda-time/joda-time"),
+    "lib_java_icu4j": lambda: _maven_all("com/ibm/icu/icu4j"),
+    "lib_net_nodatime": lambda: json.loads(_get("https://api.nuget.org/v3-flatcontainer/nodatime/index.json"))["versions"],
+    "lib_rs_chrono_tz": lambda: _crate("chrono-tz"),
+    "lib_rs_jiff_tzdb": lambda: _crate("jiff-tzdb"),
+    "lib_rb_tzinfo_data": lambda: [x["number"] for x in json.loads(_get("https://rubygems.org/api/v1/versions/tzinfo-data.json"))],
+    "lib_ex_tzdata": lambda: [r["version"] for r in json.loads(_get("https://hex.pm/api/packages/tzdata"))["releases"]],
+}
+
+
+def lib_version(key: str) -> tuple[str, list[str]]:
+    """(dernière version stable, pré-versions plus récentes que celle-ci)."""
+    allv = LIB_SOURCES[key]()
+    stable = max((v for v in allv if not _is_pre(v)), key=_key)
+    newer = sorted((v for v in allv if _is_pre(v) and _key(v) > _key(stable)), key=_key)
+    return stable, newer
+
+
 def iana_releases() -> list[str]:
     req = urllib.request.Request("https://api.github.com/repos/eggert/tz/tags?per_page=30", headers={"User-Agent": "talk-time-bugs-probe"})
     tags = [t["name"] for t in json.load(urllib.request.urlopen(req, timeout=30)) if re.fullmatch(r"20\d\d[a-z]", t["name"])]
@@ -207,6 +258,20 @@ def main() -> int:
                 data["versions"][k] = v
                 print(f"  ✓ {k} = {v}")
 
+    # 2bis. numéros de version des bibliothèques (champ « libs » du JSON)
+    data.setdefault("libs", {})
+    old_libs = dict(data["libs"])
+    for k in LIB_SOURCES:
+        if a.only and a.only not in k:
+            continue
+        try:
+            data["libs"][k], newer = lib_version(k)
+            more = f"   ⚠ plus récent (pré-version) : {', '.join(newer[-3:])}" if newer else ""
+            print(f"  ✓ {k} (paquet) = {data['libs'][k]}{more}")
+        except Exception as e:
+            errors[f"{k}(paquet)"] = str(e)
+            print(f"  ✗ {k} (paquet): {e}", file=sys.stderr)
+
     # 3. valeurs manuelles
     for kv in a.set:
         k, _, v = kv.partition("=")
@@ -221,6 +286,10 @@ def main() -> int:
         if old.get(k) != v:
             changed = True
             print(f"  {k}: {old.get(k)} -> {v}")
+    for k, v in data["libs"].items():
+        if old_libs.get(k) != v:
+            changed = True
+            print(f"  {k} (paquet): {old_libs.get(k)} -> {v}")
     if not changed:
         print("  (aucune version ne change)")
     if errors:

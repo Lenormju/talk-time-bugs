@@ -46,5 +46,17 @@
     "img_mariadb11": "2026f",
     "img_ubuntu2404": "∅",
     "img_alpine322": "∅"
+  },
+  "libs": {
+    "lib_py_tzdata": "2026.6",
+    "lib_py_pytz": "2026.6",
+    "lib_js_moment": "0.6.6",
+    "lib_java_joda": "2.15.1",
+    "lib_java_icu4j": "79.1",
+    "lib_net_nodatime": "3.3.7",
+    "lib_rs_chrono_tz": "0.10.4",
+    "lib_rs_jiff_tzdb": "1.0.0",
+    "lib_rb_tzinfo_data": "1.2026.6",
+    "lib_ex_tzdata": "1.2.2"
   }
 }

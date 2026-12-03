@@ -11,12 +11,14 @@ import data from '../data/tzdb-versions.json'
 const LATEST = data.meta.latest
 const LATE_SINCE = data.meta.late_since // la release précédente : « en retard mais acceptable » à partir d'ici
 const v = (key: string): string => (data.versions as Record<string, string>)[key]
+// Numéro de version du paquet de la bibliothèque (champ « libs » du JSON)
+const pkg = (key: string): string => (data.libs as Record<string, string>)[key]
 // Mini pastilles de langage des bibliothèques
 const LANGS: Record<string, string> = { py: 'py', js: 'js', java: 'jv', net: '.n', go: 'go', rs: 'rs', rb: 'rb', php: 'ph', ex: 'ex' }
 const ROW = 19 // hauteur d'une ligne d'une grappe (px)
 const HEAD = 30 // titre + marges
 
-type Item = { key?: string; name: string; note?: string; lang?: string; version?: string }
+type Item = { key?: string; name: string; note?: string; lang?: string; pkg?: string; version?: string }
 type Cluster = { id: string; click: number; x: number; y: number; w: number; title: string; items: Item[] }
 
 const clusters: Cluster[] = [
@@ -65,16 +67,16 @@ const clusters: Cluster[] = [
   {
     id: 'libs', click: 8, x: 748, y: 95, w: 192, title: 'Bibliothèques',
     items: [
-      { name: 'tzdata', lang: 'py', version: v('lib_py_tzdata') },
-      { name: 'pytz', lang: 'py', version: v('lib_py_pytz') },
-      { name: 'moment-timezone', lang: 'js', version: v('lib_js_moment') },
-      { name: 'Joda-Time', lang: 'java', version: v('lib_java_joda') },
-      { name: 'ICU4J 79', lang: 'java', version: v('lib_java_icu4j') },
-      { name: 'NodaTime', lang: 'net', version: v('lib_net_nodatime') },
-      { name: 'chrono-tz', lang: 'rs', version: v('lib_rs_chrono_tz') },
-      { name: 'jiff-tzdb', lang: 'rs', version: v('lib_rs_jiff_tzdb') },
-      { name: 'tzinfo-data', lang: 'rb', version: v('lib_rb_tzinfo_data') },
-      { name: 'tzdata', lang: 'ex', note: 'MAJ auto', version: v('lib_ex_tzdata') },
+      { name: 'tzdata', lang: 'py', pkg: pkg('lib_py_tzdata'), version: v('lib_py_tzdata') },
+      { name: 'pytz', lang: 'py', pkg: pkg('lib_py_pytz'), version: v('lib_py_pytz') },
+      { name: 'moment-timezone', lang: 'js', pkg: pkg('lib_js_moment'), version: v('lib_js_moment') },
+      { name: 'Joda-Time', lang: 'java', pkg: pkg('lib_java_joda'), version: v('lib_java_joda') },
+      { name: 'ICU4J', lang: 'java', pkg: pkg('lib_java_icu4j'), version: v('lib_java_icu4j') },
+      { name: 'NodaTime', lang: 'net', pkg: pkg('lib_net_nodatime'), version: v('lib_net_nodatime') },
+      { name: 'chrono-tz', lang: 'rs', pkg: pkg('lib_rs_chrono_tz'), version: v('lib_rs_chrono_tz') },
+      { name: 'jiff-tzdb', lang: 'rs', pkg: pkg('lib_rs_jiff_tzdb'), version: v('lib_rs_jiff_tzdb') },
+      { name: 'tzinfo-data', lang: 'rb', pkg: pkg('lib_rb_tzinfo_data'), version: v('lib_rb_tzinfo_data') },
+      { name: 'tzdata', lang: 'ex', note: 'MAJ auto', pkg: pkg('lib_ex_tzdata'), version: v('lib_ex_tzdata') },
     ],
   },
   {
@@ -179,7 +181,7 @@ function level(version?: string): string {
     >
       <div class="title">{{ c.title }}</div>
       <div v-for="it in c.items" :key="it.name" class="item">
-        <span><span v-if="it.lang" class="lang" :class="`l-${it.lang}`">{{ LANGS[it.lang] }}</span>{{ it.name }}<span v-if="it.note" class="note"> {{ it.note }}</span></span>
+        <span><span v-if="it.lang" class="lang" :class="`l-${it.lang}`">{{ LANGS[it.lang] }}</span>{{ it.name }}<span v-if="it.pkg" class="pkg"> {{ it.pkg }}</span><span v-if="it.note" class="note"> {{ it.note }}</span></span>
         <span v-if="it.version" class="version" :class="level(it.version)">{{ it.version }}</span>
       </div>
     </div>
@@ -266,6 +268,12 @@ function level(version?: string): string {
 .lang.l-rb { background: #cc342d; }
 .lang.l-php { background: #777bb4; }
 .lang.l-ex { background: #6e4a7e; }
+.pkg {
+  margin-left: 0.2rem;
+  font-family: ui-monospace, 'Fira Code', monospace;
+  font-size: 0.62rem;
+  opacity: 0.7;
+}
 .note {
   margin-left: 0.3rem;
   font-size: 0.62rem;

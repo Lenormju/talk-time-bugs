@@ -4,7 +4,7 @@ Slide : `slidev/pages/05-timezones.md` (section « Qui déploie quelle version d
 
 | Quoi | Où |
 |---|---|
-| Versions relevées (données) | `slidev/data/tzdb-versions.json` |
+| Versions relevées (données) | `slidev/data/tzdb-versions.json` (`versions` : tzdata ; `libs` : n° de version du paquet de chaque bibliothèque, affiché à côté de son nom ; le script signale les pré-versions plus récentes) |
 | Mise en page, libellés, couleurs | `slidev/components/TzdbLayers.vue` |
 | Sondes automatiques | `tools/tzdb/probe.py` (`uv run tools/tzdb/probe.py`) |
 | Notes de l'orateur (texte à relire) | commentaire HTML sous la slide dans `slidev/pages/05-timezones.md` |
