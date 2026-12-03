@@ -18,6 +18,7 @@ import json
 import re
 import subprocess
 import sys
+import threading
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -28,12 +29,24 @@ VERSION_RE = re.compile(r"\b(20\d\d[a-z])\b")
 ZI = "head -1 /usr/share/zoneinfo/tzdata.zi 2>/dev/null || true"  # « # version 2026f »
 
 
+# Version du logiciel réellement testé (≠ la version de tzdata) : un script lance `echo @@TESTED=<sortie d'une commande>`,
+# podman() en extrait le premier numéro (« Python 3.15.0 » -> 3.15.0) et le garde pour la sonde en cours (un thread par sonde).
+TESTED_RE = re.compile(r"^@@TESTED=(.*)$", re.M)
+_tl = threading.local()
+OSV = ". /etc/os-release; echo @@TESTED=$VERSION_ID; "  # distributions : numéro de release de l'image
+
+
 def podman(image: str, script: str, timeout: int = 600) -> str:
     cmd = ["podman", "run", "--rm", "--pull=newer", "--entrypoint", "sh", image, "-c", script]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     if r.returncode != 0:
         raise RuntimeError(f"{image}: {r.stderr.strip().splitlines()[-1:] or r.returncode}")
-    return r.stdout.strip()
+    out = r.stdout
+    if (m := TESTED_RE.search(out)):
+        if (n := re.search(r"\d+(?:\.\d+)*", m.group(1))):
+            _tl.tested = n.group(0)
+        out = TESTED_RE.sub("", out)
+    return out.strip()
 
 
 def find_version(out: str) -> str:
@@ -43,9 +56,10 @@ def find_version(out: str) -> str:
     return m.group(1)
 
 
-def zi(image: str, install: str = "") -> str:
-    """tzdata.zi du système de l'image ; « ∅ » si le paquet n'est pas installé (et que `install` est vide)."""
-    out = podman(image, f"{install}{ZI}")
+def zi(image: str, install: str = "", tested: str = OSV) -> str:
+    """tzdata.zi du système de l'image ; « ∅ » si le paquet n'est pas installé (et que `install` est vide).
+    `tested` : script qui affiche la version testée (par défaut, la release de l'OS de l'image)."""
+    out = podman(image, f"{tested}{install}{ZI}")
     if not out and install:
         raise RuntimeError(f"{image}: l'installation de tzdata a échoué")
     return find_version(out) if out else "∅"
@@ -58,7 +72,7 @@ PHP = "php -r 'echo timezone_version_get();'"
 
 
 def php(image: str) -> str:
-    y, n = podman(image, PHP).split(".")[:2]
+    y, n = podman(image, "echo @@TESTED=$(php -r 'echo PHP_VERSION;'); " + PHP).split(".")[:2]
     return f"{y}{chr(96 + int(n))}"
 
 
@@ -82,16 +96,8 @@ ELIXIR = (
     "IO.puts(v)\nEOS\n"
     "elixir /tmp/t.exs 2>&1 | tail -1"
 )
+NODE = "echo @@TESTED=$(node -v); node -p process.versions.tz"
 NPM = "cd /tmp && npm i --silent --no-audit --no-fund {pkg} >/dev/null 2>&1; {js}"
-
-FEDORA_RELEASE: list[str] = []  # numéro de release de l'image fedora:latest (affiché dans « Fedora NN »), rempli par la sonde
-
-
-def fedora() -> str:
-    out = podman("registry.fedoraproject.org/fedora:latest", ". /etc/os-release; echo release=$VERSION_ID; dnf install -y -q tzdata >/dev/null 2>&1; rpm -q tzdata")
-    FEDORA_RELEASE[:] = [re.search(r"release=(\d+)", out).group(1)]
-    return find_version(out)
-
 
 # clé -> sonde (fonction sans argument). Les clés absentes de PROBES sont MANUELLES (voir MANUAL).
 PROBES = {
@@ -101,24 +107,24 @@ PROBES = {
     "ubuntu2404": lambda: zi("docker.io/library/ubuntu:24.04", DEB),
     "ubuntu2604": lambda: zi("docker.io/library/ubuntu:26.04", DEB),
     # Fedora (tag latest) et Arch (rolling) : version du paquet
-    "fedora": lambda: fedora(),
+    "fedora": lambda: find_version(podman("registry.fedoraproject.org/fedora:latest", OSV + "dnf install -y -q tzdata >/dev/null 2>&1; rpm -q tzdata")),
     "arch": lambda: find_version(podman("docker.io/library/archlinux:latest", "pacman -Sy --noconfirm tzdata >/dev/null 2>&1; pacman -Q tzdata")),
     # Alpine n'a pas de tzdata.zi : on lit la version du paquet (« tzdata-2026f-r0 »)
-    "alpine322": lambda: find_version(podman("docker.io/library/alpine:3.22", ALP + "apk info tzdata | head -1")),
+    "alpine322": lambda: find_version(podman("docker.io/library/alpine:3.22", OSV + ALP + "apk info tzdata | head -1")),
     # Node : ICU embarqué
-    "node20": lambda: find_version(podman("docker.io/library/node:20", "node -p process.versions.tz")),
-    "node22": lambda: find_version(podman("docker.io/library/node:22", "node -p process.versions.tz")),
-    "node24": lambda: find_version(podman("docker.io/library/node:24", "node -p process.versions.tz")),
-    "node26": lambda: find_version(podman("docker.io/library/node:26", "node -p process.versions.tz")),
+    "node20": lambda: find_version(podman("docker.io/library/node:20", NODE)),
+    "node22": lambda: find_version(podman("docker.io/library/node:22", NODE)),
+    "node24": lambda: find_version(podman("docker.io/library/node:24", NODE)),
+    "node26": lambda: find_version(podman("docker.io/library/node:26", NODE)),
     # Node 27 : pas de tag `node:27` avant la sortie (2027-04-22) ; alpha figée, à remplacer par `node:27` ensuite
-    "node27": lambda: find_version(podman("docker.io/library/node:27.0.0-alpha.0.2.0-trixie", "node -p process.versions.tz")),
+    "node27": lambda: find_version(podman("docker.io/library/node:27.0.0-alpha.0.2.0-trixie", NODE)),
     # Copies embarquées
-    "jvm17": lambda: find_version(podman("docker.io/library/eclipse-temurin:17", 'grep -a -o -m1 -E "20[0-9]{2}[a-z]" "$JAVA_HOME/lib/tzdb.dat" | head -1')),
+    "jvm17": lambda: find_version(podman("docker.io/library/eclipse-temurin:17", 'echo @@TESTED=$(java -version 2>&1 | head -1); grep -a -o -m1 -E "20[0-9]{2}[a-z]" "$JAVA_HOME/lib/tzdb.dat" | head -1')),
     # Go : `zoneinfo.zip` de GOROOT (fichier livré avec la toolchain) et copie `time/tzdata` compilée dans le binaire
     # (-tags timetzdata) viennent de la même source : `DATA=` de update.bash de la toolchain utilisée À LA COMPILATION.
     # La version n'est pas lisible dans un binaire : on la déduit de la toolchain (cf. notes : test Havana pour confirmer).
-    "go127": lambda: find_version(podman("docker.io/library/golang:1.27", "grep -E '^DATA=' /usr/local/go/lib/time/update.bash")),
-    "go127_bin": lambda: find_version(podman("docker.io/library/golang:1.27", "grep -E '^DATA=' /usr/local/go/lib/time/update.bash")),
+    "go127": lambda: find_version(podman("docker.io/library/golang:1.27", "echo @@TESTED=$(go version); grep -E '^DATA=' /usr/local/go/lib/time/update.bash")),
+    "go127_bin": lambda: find_version(podman("docker.io/library/golang:1.27", "echo @@TESTED=$(go version); grep -E '^DATA=' /usr/local/go/lib/time/update.bash")),
     "php84": lambda: php("docker.io/library/php:8.4-cli"),
     "php83": lambda: php("docker.io/library/php:8.3-cli"),
     "php85": lambda: php("docker.io/library/php:8.5-cli"),
@@ -133,12 +139,12 @@ PROBES = {
     "lib_ex_tzdata": lambda: find_version(podman("docker.io/library/elixir:latest", ELIXIR)),
     "lib_rb_tzinfo_data": lambda: find_version(podman("docker.io/library/ruby:latest", "gem install -q tzinfo-data >/dev/null 2>&1; ruby -e 'require \"tzinfo/data\"; puts TZInfo::Data::Version::TZDATA'")),
     # Images de conteneurs (tzdata livré avec l'image, pas installé par nous)
-    "img_python315": lambda: zi("docker.io/library/python:3.15"),
-    "img_node26": lambda: zi("docker.io/library/node:26"),
-    "img_golang127": lambda: zi("docker.io/library/golang:1.27"),
-    "img_postgres19": lambda: zi("docker.io/library/postgres:19"),
-    "img_mariadb123": lambda: zi("docker.io/library/mariadb:12.3"),  # base Ubuntu 24.04 avec tzdata installé
-    "img_mysql97": lambda: zi("docker.io/library/mysql:9.7"),  # « 2026f-rearguard » : même release, autre format
+    "img_python315": lambda: zi("docker.io/library/python:3.15", tested="echo @@TESTED=$(python -V); "),
+    "img_node26": lambda: zi("docker.io/library/node:26", tested="echo @@TESTED=$(node -v); "),
+    "img_golang127": lambda: zi("docker.io/library/golang:1.27", tested="echo @@TESTED=$(go version); "),
+    "img_postgres19": lambda: zi("docker.io/library/postgres:19", tested="echo @@TESTED=$(postgres --version); "),
+    "img_mariadb123": lambda: zi("docker.io/library/mariadb:12.3", tested="echo @@TESTED=$(mariadbd --version); "),  # base Ubuntu 24.04 avec tzdata installé
+    "img_mysql97": lambda: zi("docker.io/library/mysql:9.7", tested="echo @@TESTED=$(mysqld --version); "),  # « 2026f-rearguard » : même release, autre format
     "img_ubuntu2604": lambda: zi("docker.io/library/ubuntu:26.04"),
     "img_alpine324": lambda: zi("docker.io/library/alpine:3.24"),
 }
@@ -236,6 +242,8 @@ def main() -> int:
 
     data = json.loads(DATA.read_text())
     old = dict(data["versions"])
+    data.setdefault("tested", {})
+    old_tested = dict(data["tested"])
     if a.list:
         for k in data["versions"]:
             print(f"{k:20} {'auto' if k in PROBES else 'MANUEL : ' + MANUAL.get(k, '?')}")
@@ -253,22 +261,22 @@ def main() -> int:
     errors: dict[str, str] = {}
 
     def run(k):
+        _tl.tested = None
         try:
-            return k, PROBES[k](), None
+            return k, PROBES[k](), None, _tl.tested
         except Exception as e:  # une sonde qui casse ne doit pas bloquer les autres
-            return k, None, str(e)
+            return k, None, str(e), None
 
     with ThreadPoolExecutor(a.jobs) as ex:
-        for k, v, err in ex.map(run, todo):
+        for k, v, err, tested in ex.map(run, todo):
             if err:
                 errors[k] = err
                 print(f"  ✗ {k}: {err}", file=sys.stderr)
             else:
                 data["versions"][k] = v
-                print(f"  ✓ {k} = {v}")
-
-    if FEDORA_RELEASE:
-        data["meta"]["fedora_release"] = FEDORA_RELEASE[0]
+                if tested:
+                    data["tested"][k] = tested
+                print(f"  ✓ {k} = {v}" + (f"   (testé : {tested})" if tested else ""))
 
     # 2bis. numéros de version des bibliothèques (champ « libs » du JSON)
     data.setdefault("libs", {})
@@ -302,6 +310,10 @@ def main() -> int:
         if old_libs.get(k) != v:
             changed = True
             print(f"  {k} (paquet): {old_libs.get(k)} -> {v}")
+    for k, v in data["tested"].items():
+        if old_tested.get(k) != v:
+            changed = True
+            print(f"  {k} (testé): {old_tested.get(k)} -> {v}")
     if not changed:
         print("  (aucune version ne change)")
     if errors:

@@ -12,6 +12,9 @@ const LATEST = data.meta.latest
 const LATE_SINCE = data.meta.late_since // la release précédente : « en retard mais acceptable » à partir d'ici
 const v = (key: string): string => (data.versions as Record<string, string>)[key]
 // Numéro de version du paquet de la bibliothèque (champ « libs » du JSON)
+// Version du logiciel réellement testé par la sonde (champ « tested » du JSON), tronquée à `n` composants :
+// les libellés viennent de là, pour qu'ils ne puissent pas diverger de ce qui a été lancé
+const t = (key: string, n = 99): string => ((data.tested as Record<string, string>)[key] ?? '?').split('.').slice(0, n).join('.')
 const pkg = (key: string): string => (data.libs as Record<string, string>)[key]
 // Mini pastilles de langage des bibliothèques
 const LANGS: Record<string, string> = { py: 'py', js: 'js', java: 'jv', net: '.n', go: 'go', rs: 'rs', rb: 'rb', php: 'ph', ex: 'ex' }
@@ -25,12 +28,12 @@ const clusters: Cluster[] = [
   {
     id: 'distros', click: 1, x: 0, y: 95, w: 175, title: 'Distributions',
     items: [
-      { name: 'Debian 12', note: 'security', version: v('debian12') },
-      { name: 'Ubuntu 22.04', version: v('ubuntu2204') },
-      { name: 'Ubuntu 24.04', version: v('ubuntu2404') },
-      { name: 'Ubuntu 26.04', version: v('ubuntu2604') },
-      { name: `Fedora ${data.meta.fedora_release}`, version: v('fedora') },
-      { name: 'Alpine 3.22', version: v('alpine322') },
+      { name: `Debian ${t('debian12')}`, note: 'security', version: v('debian12') },
+      { name: `Ubuntu ${t('ubuntu2204')}`, version: v('ubuntu2204') },
+      { name: `Ubuntu ${t('ubuntu2404')}`, version: v('ubuntu2404') },
+      { name: `Ubuntu ${t('ubuntu2604')}`, version: v('ubuntu2604') },
+      { name: `Fedora ${t('fedora')}`, version: v('fedora') },
+      { name: `Alpine ${t('alpine322', 2)}`, version: v('alpine322') },
       { name: 'Arch', note: 'rolling', version: v('arch') },
     ],
   },
@@ -44,24 +47,24 @@ const clusters: Cluster[] = [
   {
     id: 'node', click: 5, x: 397, y: 95, w: 148, title: 'Node (ICU)',
     items: [
-      { name: 'Node 20', note: 'EOL', version: v('node20') },
-      { name: 'Node 22', version: v('node22') },
-      { name: 'Node 24', version: v('node24') },
-      { name: 'Node 26', version: v('node26') },
-      { name: 'Node 27', note: 'alpha', version: v('node27') },
+      { name: `Node ${t('node20', 1)}`, note: 'EOL', version: v('node20') },
+      { name: `Node ${t('node22', 1)}`, version: v('node22') },
+      { name: `Node ${t('node24', 1)}`, version: v('node24') },
+      { name: `Node ${t('node26', 1)}`, version: v('node26') },
+      { name: `Node ${t('node27', 1)}`, note: 'alpha', version: v('node27') },
     ],
   },
   {
     id: 'copies', click: 7, x: 550, y: 95, w: 207, title: 'Autres copies embarquées',
     items: [
-      { name: 'JVM 17', note: 'tzdb.dat', version: v('jvm17') },
-      { name: 'Go 1.27', note: 'zoneinfo.zip', version: v('go127') },
-      { name: 'Go 1.27', note: 'binaire', version: v('go127_bin') },
+      { name: `JVM ${t('jvm17', 1)}`, note: 'tzdb.dat', version: v('jvm17') },
+      { name: `Go ${t('go127', 2)}`, note: 'zoneinfo.zip', version: v('go127') },
+      { name: `Go ${t('go127_bin', 2)}`, note: 'binaire', version: v('go127_bin') },
       { name: 'PostgreSQL 18', note: 'par défaut', version: v('postgres18') },
-      { name: 'PHP 8.3', note: 'EOL (hors sécu)', version: v('php83') },
-      { name: 'PHP 8.4', version: v('php84') },
-      { name: 'PHP 8.5', version: v('php85') },
-      { name: 'PHP 8.6', version: v('php86') },
+      { name: `PHP ${t('php83', 2)}`, note: 'EOL (hors sécu)', version: v('php83') },
+      { name: `PHP ${t('php84', 2)}`, version: v('php84') },
+      { name: `PHP ${t('php85', 2)}`, version: v('php85') },
+      { name: `PHP ${t('php86', 2)}`, version: v('php86') },
     ],
   },
   {
@@ -96,14 +99,14 @@ const clusters: Cluster[] = [
   {
     id: 'images', click: 3, x: 225, y: 275, w: 190, title: 'Images de conteneurs',
     items: [
-      { name: 'python:3.15', version: v('img_python315') },
-      { name: 'node:26', version: v('img_node26') },
-      { name: 'golang:1.27', version: v('img_golang127') },
-      { name: 'postgres:19', version: v('img_postgres19') },
-      { name: 'mysql:9.7', version: v('img_mysql97') },
-      { name: 'mariadb:12.3', version: v('img_mariadb123') },
-      { name: 'ubuntu:26.04', version: v('img_ubuntu2604') },
-      { name: 'alpine:3.24', version: v('img_alpine324') },
+      { name: `python:${t('img_python315', 2)}`, version: v('img_python315') },
+      { name: `node:${t('img_node26', 1)}`, version: v('img_node26') },
+      { name: `golang:${t('img_golang127', 2)}`, version: v('img_golang127') },
+      { name: `postgres:${t('img_postgres19', 1)}`, version: v('img_postgres19') },
+      { name: `mysql:${t('img_mysql97', 2)}`, version: v('img_mysql97') },
+      { name: `mariadb:${t('img_mariadb123', 2)}`, version: v('img_mariadb123') },
+      { name: `ubuntu:${t('img_ubuntu2604', 2)}`, version: v('img_ubuntu2604') },
+      { name: `alpine:${t('img_alpine324', 2)}`, version: v('img_alpine324') },
     ],
   },
   {
