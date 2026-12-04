@@ -40,14 +40,14 @@ type Kind = 'capture' | 'simulée' | 'ntp' | 'http-date'
 
 // Secours si même le fichier de capture est illisible (la simulation doit toujours marcher).
 const FALLBACK: Measure = {
-  source: 'ntp', server: 'fr.pool.ntp.org', server_ip: '185.51.192.62',
+  source: 'ntp', server: 'pool.ntp.org', server_ip: '162.159.200.1',
   leap: 0, leap_text: "pas d'alerte", version: 4, mode: 4, mode_text: 'serveur',
-  stratum: 2, poll: 0, precision: -21, root_delay_ms: 2.9, root_dispersion_ms: 0.3,
-  refid: '162.99.157.170', refid_raw: 'a2639daa', refid_kind: 'IPv4 du serveur amont (ou hash)',
-  reference_time: '2026-11-16T23:47:23.223917Z',
-  t1_origin: '2026-11-16T23:51:12.384527Z', t2_receive: '2026-11-16T23:51:12.393724Z',
-  t3_transmit: '2026-11-16T23:51:12.393764Z', t4_destination: '2026-11-16T23:51:12.414216Z',
-  offset_ms: -5.6, delay_ms: 29.6,
+  stratum: 3, poll: 0, precision: -26, root_delay_ms: 24.4, root_dispersion_ms: 0.4,
+  refid: '10.183.8.4', refid_raw: '0ab70804', refid_kind: 'IPv4 du serveur amont (ou hash)',
+  reference_time: '2026-12-04T06:19:31.788525Z',
+  t1_origin: '2026-12-04T06:20:16.843323Z', t2_receive: '2026-12-04T06:20:16.878454Z',
+  t3_transmit: '2026-12-04T06:20:16.878513Z', t4_destination: '2026-12-04T06:20:16.904123Z',
+  offset_ms: 4.8, delay_ms: 60.7,
 }
 
 const now = useSecondTick()
