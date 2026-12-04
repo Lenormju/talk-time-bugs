@@ -293,8 +293,8 @@ print(second.timestamp() - premier.timestamp())  # 3600.0
 <v-clicks depth="2">
 
 - Écrire des tests avec une horloge qu'on contrôle
-  - `time-machine`, `freezegun`, `libfaketime`, [Symfony Clock](https://symfony.com/doc/current/components/clock.html) (ou `MockClock` en PHP), ...
-- Ou injecter la date (inversion de dépendance)
+  - La patcher de l'extérieur : `time-machine`, `freezegun` (Python uniquement), `libfaketime`, ...
+  - Ou l'injecter (inversion de dépendance) : [Symfony Clock](https://symfony.com/doc/current/components/clock.html) (`MockClock` en PHP), ...
 
 </v-clicks>
 
