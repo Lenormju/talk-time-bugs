@@ -187,12 +187,10 @@ li {
 </ul>
 
 ---
-hardSkip: true
----
 
 # Les constantes qui ne le sont pas
 
-<Skip hard />
+<Skip />
 
 <v-clicks depth="2" class="tight-list">
 
