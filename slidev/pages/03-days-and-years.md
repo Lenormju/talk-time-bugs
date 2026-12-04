@@ -68,13 +68,19 @@ le 31 août → « 31 septembre » → 1er octobre
   </li>
   <li v-click="7">année tropicale ? <span v-click="8">sidérale ?</span> <span v-click="9">civile ?</span>
     <ul>
-      <li v-click="10">tropicale (retour du soleil au même point dans le ciel) : ~365.24219 jours "éphémérides" <span v-click="11">(2000)</span></li>
+      <li v-click="10">tropicale (retour du soleil au même point dans le ciel) : ~365.24219 jours "éphémérides" <span v-click="11">(2025)</span></li>
       <li v-click="12">sidérale (retour de la Terre au même point sur son orbite) : 365.256363 jours <span v-click="13">(2025)</span></li>
       <li v-click="14">différence de ~20 minutes et 24.7 seconds</li>
       <li v-click="15">anodin ?</li>
     </ul>
   </li>
 </ul>
+
+<!--
+Année tropicale 2025 : polynôme de McCarthy & Seidelmann (2009, p. 18, d'après Laskar 1986),
+365.2421896698 − 6.15359e-6·T − 7.29e-10·T² + 2.64e-10·T³ (T en siècles juliens depuis J2000).
+Pour 2025, T = 0.25 → ≈ 365.242188 j éphémérides (vs 365.2421897 en 2000). Calcul perso, pas un chiffre publié.
+-->
 
 ---
 class: no-center
