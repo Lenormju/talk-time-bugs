@@ -1,6 +1,6 @@
 ---
 theme: default
-background: https://images.unsplash.com/photo-1501139083538-0139583c060f?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&dl=aron-visuals-BXOXnQ26B7o-unsplash.jpg&w=1920
+background: /images/cover-background.jpg
 title: Talk - Le temps c'est de l'argent ... et des bugs aussi !
 info:
 class: text-center
