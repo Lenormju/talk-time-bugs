@@ -3,8 +3,6 @@ import { ref, onMounted, onUnmounted } from 'vue'
 
 const ribbonRef = ref<HTMLElement | null>(null)
 
-const CELL_WIDTH = 76
-
 function onWheel(e: WheelEvent) {
   if (!ribbonRef.value) return
   e.preventDefault()
@@ -15,9 +13,9 @@ onUnmounted(() => {
   ribbonRef.value?.removeEventListener('wheel', onWheel)
 })
 
-// Simple date arithmetic over Sep / Oct / Nov (all we need for 1582)
-const DAYS_IN: Record<string, number> = { Sep: 30, Oct: 31, Nov: 30 }
-const MONTH_ORDER = ['Sep', 'Oct', 'Nov']
+// Simple date arithmetic over Oct / Nov (all we need for 1582)
+const DAYS_IN: Record<string, number> = { Oct: 31, Nov: 30 }
+const MONTH_ORDER = ['Oct', 'Nov']
 
 function addDays(month: string, day: number, delta: number): { month: string; day: number } {
   let m = month
@@ -29,27 +27,29 @@ function addDays(month: string, day: number, delta: number): { month: string; da
   return { month: m, day: d }
 }
 
-// 30 days starting from Julian Sep 20 (Gregorian Sep 30 = Sep 20 + 10)
+// Ruban « tel que vécu » : on commence le 2 oct. (Julien), quand les deux
+// lignes affichent encore la même date. Après le 4 oct., la ligne Grégorien
+// saute directement au 15 : +10 jours d'un coup.
 const TOTAL_DAYS = 30
-const JULIAN_START  = { month: 'Sep', day: 20 }
-const GREG_START    = { month: 'Sep', day: 30 }
+const START_DAY = 2
+const LAST_JULIAN_DAY = 4 // Julian Oct 4 1582 is followed by Gregorian Oct 15
+const GAP = 10
 
-// Transition: Julian Oct 4 is at offset 14 from Sep 20
-const TRANSITION_IDX = 14
-
-const columns = Array.from({ length: TOTAL_DAYS }, (_, i) => ({
-  julian:     addDays(JULIAN_START.month, JULIAN_START.day, i),
-  gregorian:  addDays(GREG_START.month,  GREG_START.day,   i),
-  highlight:  i === TRANSITION_IDX ? 'last' : i === TRANSITION_IDX + 1 ? 'first' : null,
-}))
+const columns = Array.from({ length: TOTAL_DAYS }, (_, i) => {
+  const julian = addDays('Oct', START_DAY, i)
+  const jumped = julian.month !== 'Oct' || julian.day > LAST_JULIAN_DAY
+  return {
+    julian,
+    gregorian: jumped ? addDays(julian.month, julian.day, GAP) : julian,
+    highlight: julian.month === 'Oct' && julian.day === LAST_JULIAN_DAY + 1,
+  }
+})
 
 onMounted(() => {
   if (ribbonRef.value) {
-    const transitionCol = ribbonRef.value.querySelector<HTMLElement>('.col-last')
+    const transitionCol = ribbonRef.value.querySelector<HTMLElement>('.col-jump')
     if (transitionCol) {
       transitionCol.scrollIntoView({ inline: 'center', block: 'nearest' })
-    } else {
-      ribbonRef.value.scrollLeft = (TRANSITION_IDX - 2) * CELL_WIDTH
     }
     ribbonRef.value.addEventListener('wheel', onWheel, { passive: false })
   }
@@ -71,7 +71,7 @@ onMounted(() => {
         <div
           v-for="(col, i) in columns"
           :key="i"
-          :class="['column', col.highlight && `col-${col.highlight}`]"
+          :class="['column', col.highlight && 'col-jump']"
         >
           <!-- Julian cell -->
           <div class="cell">
@@ -81,6 +81,8 @@ onMounted(() => {
 
           <!-- Row divider inside column -->
           <div class="cell-divider" />
+
+          <span v-if="col.highlight" class="badge">+10 j</span>
 
           <!-- Gregorian cell -->
           <div class="cell">
@@ -173,31 +175,31 @@ onMounted(() => {
   border-right: none;
 }
 
-/* Last Julian day — warm amber tint */
-.col-last {
-  background: rgba(245, 158, 11, 0.12);
-}
-
-.col-last .month {
-  color: #c07800;
-}
-
-.col-last .day {
-  color: #c07800;
-}
-
-/* First Gregorian day — orange, strong */
-.col-first {
+/* Jump column — Julian Oct 5 / Gregorian Oct 15 */
+.col-jump {
+  position: relative;
   background: rgba(255, 107, 53, 0.1);
-  border-left: 2px solid #ff6b35;
+  border-left: 3px solid #ff6b35;
 }
 
-.col-first .month {
+.col-jump .month,
+.col-jump .day {
   color: #e04800;
 }
 
-.col-first .day {
-  color: #e04800;
+.badge {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ff6b35;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 /* ── Cells ───────────────────────────────────────────────── */
