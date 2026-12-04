@@ -20,7 +20,6 @@ class: text-center sponsors-devfest
 ---
 
 # Nos sponsors DevFest Lyon 2026
-<p class="opacity-70 -mt-2">Merci à eux !</p>
 
 <div class="tiers">
   <div class="tier">
@@ -77,6 +76,45 @@ class: text-center sponsors-devfest
 .tier .label { width: 90px; text-align: left; font-size: 0.7rem; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.05em; }
 .tier .logos { flex: 1; max-width: 880px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 18px; }
 .tier img { width: auto; max-width: 130px; object-fit: contain; }
+</style>
+
+---
+layout: default
+class: text-center yeeso
+---
+
+<img src="./images/yeeso/logo-principal-bleu.webp" class="logo" />
+
+<div class="asso">Association loi 1901</div>
+
+# L'avenir de l'IT avec les femmes
+
+<div class="tags">
+  <span class="tag t1">Rôles modèles</span>
+  <span class="tag t2">IT Women Network</span>
+  <span class="tag t3">Confiance</span>
+  <span class="tag t4">Éducation</span>
+  <span class="tag t1">Mixité</span>
+  <span class="tag t2">Mentorat</span>
+  <span class="tag t3">Élargir le champ des possibles</span>
+</div>
+
+<p class="stand">Venez nous rencontrer au stand · <a href="https://yeeso.org" target="_blank" class="link">yeeso.org</a></p>
+
+<style>
+/* Thème repris de yeeso.org : bleu #212f7a, crème #f9f7ee, corail #e77169, vert #5fd1a4, violet #eaf */
+.yeeso { background: #f9f7ee; color: #081930; font-family: "Arimo", Helvetica, Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.yeeso .logo { height: 120px; width: auto; margin: 0 auto 6px; }
+.yeeso .asso { font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; color: #3d495a; }
+.yeeso h1 { color: #212f7a; font-weight: 700; margin: 0.6rem 0 1.4rem; }
+.yeeso .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 760px; }
+.yeeso .tag { padding: 6px 18px; border-radius: 50px; font-size: 1.05rem; font-weight: 600; color: #081930; }
+.yeeso .t1 { background: #f7cdcb; }
+.yeeso .t2 { background: #dde0eb; color: #212f7a; }
+.yeeso .t3 { background: #c9f0e0; }
+.yeeso .t4 { background: #f1e0ff; }
+.yeeso .link { border-bottom: none; color: #212f7a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.yeeso .stand { margin-top: 2rem; font-size: 0.95rem; color: #212f7a; opacity: 0.85; }
 </style>
 
 ---
