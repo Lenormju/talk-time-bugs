@@ -4,9 +4,9 @@
 Vraiment très compliqué ...
 </v-click>
 
-<v-click>
+<div v-click="2">
 
-```python {2|1|3|3,4|3-5|3-6|3-7}
+```python {2|1|3|3,4|3-5|3-6|3-7}{at:2}
 import datetime
 
 today = datetime.date.today()  # 4 décembre 2026
@@ -16,9 +16,9 @@ today.replace(month=today.month + 1)  # ValueError: month must be in 1..12, not 
 # « le mois prochain » : marchait la semaine dernière, plus aujourd'hui
 ```
 
-</v-click>
+</div>
 
-<v-click>
+<v-click at="8">
 
 site Hugo [grenoble-meetups.fr](https://github.com/Lenormju/grenoble-meetups/commit/61b7a6713590ff2f45eecbea2467a66a66c964c9), bouton « mois suivant » : `$now.AddDate 0 1 0`
 
