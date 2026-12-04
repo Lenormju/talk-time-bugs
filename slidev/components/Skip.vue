@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import { isHardSkipVisible } from '../composables/useSkipVisibility'
-
 // soft : petit logo dans le coin (comportement historique)
 // hard : gros « skip » translucide ; le saut de la slide est fait par setup/main.ts
-//        (frontmatter `hardSkip: true`), désactivable depuis la barre d'options, jamais imprimé
+//        (frontmatter `hardSkip: true`), le logo reste affiché même quand le saut est désactivé (barre d'options), jamais imprimé
 defineProps<{ hard?: boolean }>()
 </script>
 
 <template>
-  <div v-if="hard && isHardSkipVisible" class="skip-hard">
+  <div v-if="hard" class="skip-hard">
     <img src="/images/skip.png" />
   </div>
   <img v-else-if="!hard" src="/images/skip.png" class="absolute top-8 right-4 w-24" />
