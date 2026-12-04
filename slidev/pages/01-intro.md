@@ -53,6 +53,8 @@ Un problème récurrent :
 </v-clicks>
 
 ---
+hardSkip: true
+---
 
 ## Définition : le temps
 
@@ -110,6 +112,7 @@ On va se passer de cette définition aujourd'hui ...
 
 ---
 class: no-center
+hardSkip: true
 ---
 
 ## Définition : les bugs <v-click><span>(temporels)</span></v-click>
@@ -171,6 +174,8 @@ class: no-center
 }
 </style>
 
+---
+hardSkip: true
 ---
 
 # C'est parti pour un voyage ...

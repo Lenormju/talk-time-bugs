@@ -2,7 +2,8 @@
 import { isHardSkipVisible } from '../composables/useSkipVisibility'
 
 // soft : petit logo dans le coin (comportement historique)
-// hard : gros « skip » translucide par-dessus la slide (masquable depuis la barre d'options, jamais imprimé)
+// hard : gros « skip » translucide ; le saut de la slide est fait par setup/main.ts
+//        (frontmatter `hardSkip: true`), désactivable depuis la barre d'options, jamais imprimé
 defineProps<{ hard?: boolean }>()
 </script>
 

@@ -181,6 +181,8 @@ li {
 </ul>
 
 ---
+hardSkip: true
+---
 
 # Les constantes qui ne le sont pas
 

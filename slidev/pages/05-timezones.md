@@ -287,6 +287,7 @@ JS n'a pas de type « date seule » : `Date` est toujours un instant, d'où l'he
 
 ---
 class: no-center
+hardSkip: true
 ---
 
 # Quand tzdata change : des questions à trancher
@@ -330,6 +331,8 @@ Corrections rétroactives de l'historique : Colombie (2022g), 12:00 le 01/03/199
 Ne pas filtrer par `UTC_cache > now()` (rate le cas 3, recalcule le cas 4 en silence). Détails et sources : HANDOFF_05_conseils_stockage.md.
 -->
 
+---
+hardSkip: true
 ---
 
 # Petit bonus : décalage solaire

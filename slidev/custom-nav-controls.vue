@@ -14,10 +14,10 @@ import { isHardSkipVisible, toggleHardSkip } from './composables/useSkipVisibili
   </button>
   <button
     class="slidev-icon-btn"
-    :title="isHardSkipVisible ? 'Hide hard-skip overlay' : 'Show hard-skip overlay'"
+    :title="isHardSkipVisible ? 'Ne plus sauter les slides hard-skip' : 'Sauter les slides hard-skip'"
     @click="toggleHardSkip"
   >
-    <carbon:view v-if="isHardSkipVisible" />
-    <carbon:view-off v-else />
+    <carbon:view-off v-if="isHardSkipVisible" />
+    <carbon:view v-else />
   </button>
 </template>

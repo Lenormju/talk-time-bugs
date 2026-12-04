@@ -122,6 +122,8 @@ CHF 181,00 ↔️ EUR 199,15
 </v-click>
 
 ---
+hardSkip: true
+---
 
 # ISO-8601 : de nombreux concepts
 

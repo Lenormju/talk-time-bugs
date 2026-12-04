@@ -165,6 +165,8 @@ Métrique Prometheus vérifiée (collector/timex.go de node_exporter, Linux) : n
 </ul>
 
 ---
+hardSkip: true
+---
 
 # Le GPS c'est compliqué !
 
@@ -181,6 +183,8 @@ Métrique Prometheus vérifiée (collector/timex.go de node_exporter, Linux) : n
 
 </v-clicks>
 
+---
+hardSkip: true
 ---
 
 # Tout est relatif !
@@ -219,6 +223,8 @@ Métrique Prometheus vérifiée (collector/timex.go de node_exporter, Linux) : n
   <li>Non-standardized : dates and time formats, <s>leap seconds</s></li>
 </ul>
 
+---
+hardSkip: true
 ---
 
 # Il n'y a pas que la Terre

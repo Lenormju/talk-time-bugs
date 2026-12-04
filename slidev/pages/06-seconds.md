@@ -15,6 +15,8 @@
 </v-clicks>
 
 ---
+hardSkip: true
+---
 
 # Le retour de la cosmologie !
 
@@ -129,6 +131,7 @@ clicks: 1
 ---
 clicks: 10
 class: no-center
+hardSkip: true
 ---
 
 # Et comment ça ~~fonctionne~~ fonctionnait ?

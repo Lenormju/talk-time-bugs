@@ -167,6 +167,7 @@ class: no-center
 
 ---
 class: no-center
+hardSkip: true
 ---
 
 # Pourquoi s'infliger ça ?
