@@ -213,7 +213,7 @@ hardSkip: true
 
 * ISO/AWI 8601-1 : en cours de développement
 * RFC 9557 : en cours de développement
-* Unix timestamps : secondes écoulées depuis le 1er Janvier 1970 ("Epoch"), hors secondes intercalaires
+* Unix time(stamps) : secondes écoulées depuis le 1er Janvier 1970 UTC ("Epoch"), hors secondes intercalaires
   * <UnixTimestamp />
 * Java timestamps : **milli**secondes écoulées depuis l'Epoch Unix
   * <JavaMilliTimestamp />
